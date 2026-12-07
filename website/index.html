@@ -209,7 +209,7 @@
 <body>
     <!-- Expanded Container Overlay -->
     <div class="expanded-overlay" id="expandedOverlay">
-        <div class="expanded-container" id="expandedContainer">
+       <div class="expanded-container" id="expandedContainer" role="dialog" aria-label="EEL information" aria-hidden="true" inert>
             <div class="expanded-glass-container">
                 <div class="expanded-glass-layer expanded-glass-base"></div>
                 <div class="expanded-glass-layer panel-glass-gloss"></div>
@@ -217,7 +217,7 @@
                 <div class="expanded-glass-layer panel-glass-refraction"></div>
                 <div class="expanded-glass-layer panel-glass-caustics"></div>
                 <div class="expanded-glass-layer panel-glass-bands"></div>
-                <button class="close-btn" id="closeBtn" onclick="collapsePanel()">&times;</button>
+               <button class="close-btn" id="closeBtn" type="button" aria-label="Close expanded panel" onclick="collapsePanel()">&times;</button>
                 <div class="expanded-content" id="expandedContent">
                     <!-- Content will be dynamically inserted here -->
                 </div>
