@@ -2851,12 +2851,12 @@ function getProjectsContent() {
                 `Students are comparing photogrammetry, Neural Radiance Fields, and 3D Gaussian Splatting to determine how very large environments can be represented efficiently without losing their essential visual detail. Preliminary results suggest that a hybrid workflow may provide the best combination of image quality, real-time performance, and portability across VR and conventional computing platforms.`
             ],
                        collaboration: 'Religious Studies',
-            link: 'https://research.unc.edu/story/blueprints-for-preservation/',
-            linkText: 'Read the UNC Research feature, “Blueprints for Preservation”',
-            secondLink: 'https://www.unc.edu/discover/tar-heel-team-begins-preservation-of-ancient-nepal-temple/',
-                       secondLinkText: 'Read the Carolina story about the Nepal fieldwork',
-            thirdLink: 'https://college.unc.edu/2026/12/from-the-field-to-the-classroom/',
-            thirdLinkText: 'Read the College of Arts and Sciences feature, “From the field to the classroom”'
+                        link: 'https://college.unc.edu/2026/12/from-the-field-to-the-classroom/',
+            linkText: 'College of Arts and Sciences: From the field to the classroom',
+            secondLink: 'https://research.unc.edu/story/blueprints-for-preservation/',
+            secondLinkText: 'UNC Research: Blueprints for Preservation',
+            thirdLink: 'https://www.unc.edu/discover/tar-heel-team-begins-preservation-of-ancient-nepal-temple/',
+            thirdLinkText: 'UNC-Chapel Hill: Tar Heel team begins preservation of ancient Nepal temple'
         },
              {
             title: 'Interactive 3D Heritage Explorer',
