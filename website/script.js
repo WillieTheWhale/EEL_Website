@@ -1294,8 +1294,49 @@ class RadialPanelPhysics {
             wakeScene();
         }, { passive: true });
         
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && isExpanded) collapsePanel();
+                document.addEventListener('keydown', (e) => {
+            if (!isExpanded || isCollapsing) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                collapsePanel();
+                return;
+            }
+
+            if (e.key !== 'Tab') return;
+
+            _getExpandedEls();
+
+            if (!_cachedExpandedContainer) return;
+
+            const focusable = Array.from(
+                _cachedExpandedContainer.querySelectorAll(
+                    'a[href], button, input, select, textarea, [tabindex]'
+                )
+            ).filter(el =>
+                !el.disabled &&
+                el.tabIndex >= 0 &&
+                !el.closest('[inert]') &&
+                el.getClientRects().length > 0 &&
+                getComputedStyle(el).visibility !== 'hidden'
+            );
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+
+            if (!focusable.includes(active)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && active === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && active === last) {
+                e.preventDefault();
+                first.focus();
+            }
         });
     }
     
@@ -2267,6 +2308,7 @@ function expandPanel(panelId, contentType, routeOptions) {
     // FLIP technique: compute target rect, then use transform to animate
     var target = _getExpandedTargetRect();
 
+        expandedContainer.inert = false;
     expandedContainer.removeAttribute('aria-hidden');
 
     // Set the container to the target final size/position (no transition yet)
@@ -2344,7 +2386,10 @@ function expandPanel(panelId, contentType, routeOptions) {
         if (_expandCleanedUp || e.target !== expandedContainer) return;
         _expandCleanedUp = true;
         expandedContainer.removeEventListener('transitionend', _onExpandEnd);
-        if (_cachedCloseBtn) _cachedCloseBtn.focus();
+        if (_cachedCloseBtn && isExpanded && !isCollapsing &&
+    currentExpandedPanel === panelId) {
+    _cachedCloseBtn.focus({ preventScroll: true });
+}
         glassContainer.classList.add('blur-active');
     }
     expandedContainer.addEventListener('transitionend', _onExpandEnd);
@@ -2353,7 +2398,10 @@ function expandPanel(panelId, contentType, routeOptions) {
         if (!_expandCleanedUp) {
             _expandCleanedUp = true;
             expandedContainer.removeEventListener('transitionend', _onExpandEnd);
-            if (_cachedCloseBtn) _cachedCloseBtn.focus();
+          if (_cachedCloseBtn && isExpanded && !isCollapsing &&
+    currentExpandedPanel === panelId) {
+    _cachedCloseBtn.focus({ preventScroll: true });
+}
             glassContainer.classList.add('blur-active');
         }
     }, 900);
@@ -2456,7 +2504,17 @@ function collapsePanel(fromRoute) {
             panelData.isDragging = false;
         }
 
-        if (previousFocus && previousFocus.focus) previousFocus.focus();
+               const focusTarget =
+            previousFocus &&
+            previousFocus !== document.body &&
+            previousFocus.isConnected &&
+            !expandedContainer.contains(previousFocus)
+                ? previousFocus
+                : panel;
+
+        if (focusTarget && focusTarget.focus) {
+            focusTarget.focus({ preventScroll: true });
+        }
         previousFocus = null;
 
         isExpanded = false;
@@ -2571,6 +2629,7 @@ const PagePrerender = {
         page.className = 'expanded-page';
         page.dataset.page = contentType;
         page.innerHTML = _contentHtml(contentType);
+               page.inert = true;
         if (!warm) page.classList.add('is-parked');
         container.appendChild(page);
         if (warm) {
@@ -2621,20 +2680,27 @@ const PagePrerender = {
         });
     },
 
-    activate: function(contentType) {
+     activate: function(contentType) {
         const page = this.build(contentType, false);
+
         for (const key in this.pages) {
-            this.pages[key].classList.toggle('is-parked', key !== contentType);
+            const inactive = key !== contentType;
+            this.pages[key].classList.toggle('is-parked', inactive);
+            this.pages[key].inert = inactive;
         }
+
         this.active = contentType;
         return page;
     },
 
     parkAll: function() {
-        for (const key in this.pages) this.pages[key].classList.add('is-parked');
+        for (const key in this.pages) {
+            this.pages[key].classList.add('is-parked');
+            this.pages[key].inert = true;
+        }
+
         this.active = null;
     },
-
     idle: function(cb) {
         if (window.requestIdleCallback) window.requestIdleCallback(cb, { timeout: 4000 });
         else setTimeout(cb, 300);
@@ -2727,6 +2793,7 @@ function _sizeClosedExpandedContainer() {
     c.style.top = target.top + 'px';
     c.style.width = target.width + 'px';
     c.style.height = target.height + 'px';
+       c.inert = true;
     c.setAttribute('aria-hidden', 'true');
 }
 
@@ -2780,14 +2847,16 @@ function getProjectsContent() {
                         image: 'images/3DEnvironment.webp',
             imageAlt: 'Large-scale three-dimensional environment captured in Nepal',
             body: [
-                `Fieldwork at Swayambhu in Nepal produced more than 500 gigabytes of photographs, laser-scanned point clouds, and aerial imagery. The resulting photogrammetry model contains approximately 2.7 billion triangles, making it far too large for conventional computers or VR headsets to display directly.`,
+                `Fieldwork at Swayambhu in Nepal produced more than 500 gigabytes of photographs, laser-scanned point clouds, and aerial imagery. The resulting photogrammetry model contains approximately 3.6 billion triangles, making it far too large for conventional computers or VR headsets to display directly.`,
                 `Students are comparing photogrammetry, Neural Radiance Fields, and 3D Gaussian Splatting to determine how very large environments can be represented efficiently without losing their essential visual detail. Preliminary results suggest that a hybrid workflow may provide the best combination of image quality, real-time performance, and portability across VR and conventional computing platforms.`
             ],
                        collaboration: 'Religious Studies',
             link: 'https://research.unc.edu/story/blueprints-for-preservation/',
             linkText: 'Read the UNC Research feature, “Blueprints for Preservation”',
             secondLink: 'https://www.unc.edu/discover/tar-heel-team-begins-preservation-of-ancient-nepal-temple/',
-            secondLinkText: 'Read the Carolina story about the Nepal fieldwork'
+                       secondLinkText: 'Read the Carolina story about the Nepal fieldwork',
+            thirdLink: 'https://college.unc.edu/2026/12/from-the-field-to-the-classroom/',
+            thirdLinkText: 'Read the College of Arts and Sciences feature, “From the field to the classroom”'
         },
              {
             title: 'Interactive 3D Heritage Explorer',
@@ -3096,8 +3165,12 @@ function getProjectsContent() {
             parts.push(`<a class="research-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.linkText}</a>`);
         }
 
-        if (item.secondLink) {
+                if (item.secondLink) {
             parts.push(`<br><a class="research-link" href="${item.secondLink}" target="_blank" rel="noopener noreferrer">${item.secondLinkText}</a>`);
+        }
+
+        if (item.thirdLink) {
+            parts.push(`<br><a class="research-link" href="${item.thirdLink}" target="_blank" rel="noopener noreferrer">${item.thirdLinkText}</a>`);
         }
 
         return parts.join('');
@@ -3713,6 +3786,13 @@ function getPeopleContent() {
             graduation: 'May 2028',
             headshot: 'headshots/brandon-ge.png',
             linkedin: 'https://www.linkedin.com/in/brandonyge/'
+        },
+        {
+            name: 'Trey Laurore',
+            major: 'Biomedical Engineering',
+            graduation: 'May 2030',
+            headshot: 'headshots/trey-laurore.png',
+            linkedin: 'https://www.linkedin.com/in/carlo-d-laurore/'
         }
        ];
 
@@ -3789,6 +3869,7 @@ function getPeopleContent() {
     };
 
     const memberProjects = {
+                'Trey Laurore': [{ key: 'spot' }],
                 'Cooper Uhl': [{ key: 'fishCar' }],
         
                 'Elina Wunnava': [{ key: 'fishCar' }],
@@ -4122,9 +4203,9 @@ function getPeopleContent() {
         'technologies, fluid dynamics, and large-scale 3D capture and ',
         'reconstruction. He later returned to lead the facility, bringing ',
         'his career at Carolina full circle. ',
-        'In fall 2025, he launched the EEL’s undergraduate research ',
-        'program, creating opportunities that combine faculty ',
-        'collaborations, student-led research, specialized technical ',
+               'In fall 2024, he established the Experimental Engineering Lab under ',
+        'its current name. In fall 2025, he began piloting an approach to ',
+        'research engineering that combines faculty collaborations, student-led research, specialized technical ',
         'training, and credit-bearing courses. His experience across these ',
         'fields allows him to support the wide range of projects and ',
         'student interests found in the EEL. His current work focuses ',
@@ -4174,6 +4255,7 @@ function getPeopleContent() {
             return a.name.localeCompare(b.name);
         });
              const majorAliases = {
+                         'MadTech': 'Media Arts, Design and Technology (MadTech)',
         'Math': 'Mathematics',
         'Business': 'Business Administration',
         'Statistics': 'Statistics and Analytics',
@@ -4188,7 +4270,8 @@ function getPeopleContent() {
     currentMembers.forEach(function(member) {
         if (!member.major) return;
 
-        member.major
+               member.major
+            .replace(/Media Arts, Design and Technology \(MadTech\)/g, 'MadTech')
             .split(/\s*(?:,|&|\band\b)\s*/i)
             .map(function(major) {
                 return major.trim();
@@ -4470,7 +4553,7 @@ function getAboutContent() {
             <p class="about-text">The lab brings together hardware, software, fabrication, and experimental design in one facility. This allows projects to move quickly from an initial concept to a system that can be tested and used in actual research. It also makes specialized equipment and technical expertise available across projects and departments, extending the value of resources that already exist at Carolina.</p>
 
             <h2 class="section-title">Undergraduate Research and Engineering Education</h2>
-            <p class="about-text">In fall 2025, under the direction of Jim Mahaney, Director of Engineering and Research, the Applied Engineering Lab was renamed the Experimental Engineering Lab and its mission was expanded to include a structured undergraduate research and engineering-training program. By the end of its first two semesters, the program had grown from an idea into a community of 35 undergraduate research engineers working across 14 active projects. It now supports ${EELStats.projectCount} current and developing research projects.</p>
+          <p class="about-text">In the fall of 2024, under the direction of Jim Mahaney, Director of Engineering and Research, the Applied Engineering Lab was renamed the Experimental Engineering Lab. In the fall of 2025, the EEL began piloting the idea of training undergraduate students to perform engineering work in support of faculty research. By the end of the pilot's first two semesters, the program had grown from an idea into a community of 35 undergraduate research engineers working across 14 active projects. It now supports ${EELStats.projectCount} current and developing research projects.</p>
             <p class="about-text">Students in the EEL do more than observe research or perform routine laboratory tasks. They help define problems, design components, fabricate parts, develop software, integrate systems, collect data, troubleshoot failures, and present their results. Some projects begin with the needs of faculty researchers, while others originate with students who bring their own ideas to the lab.</p>
             <p class="about-text">This approach gives students experience with the complete process of research engineering: moving from a question or idea to a working system, testing it, learning from what fails, and improving the design. Along the way, students develop practical skills in machining, welding, electronics, rapid prototyping, robotics, sensing, programming, 3D modeling, and immersive technologies.</p>
             <p class="about-text">Research opportunities are complemented by credit-bearing courses and independent studies, allowing students to develop technical skills while contributing to active research. These experiences help prepare students for careers, graduate study, entrepreneurship, and future work in laboratories where progress depends on being able to build something that has never existed before.</p>
@@ -4485,20 +4568,27 @@ function getAboutContent() {
                                <img src="images/VR.webp" alt="An EEL student guiding a visitor through a virtual reality demonstration" width="1600" height="1000" loading="lazy" decoding="async">
                         </div>
 
-            <h2 class="section-title">Follow the EEL</h2>
-            <p class="about-text">Follow the Experimental Engineering Lab on Instagram for project updates, student work, and life in the lab.</p>
-            <a class="research-link" href="https://www.instagram.com/experimentalengineeringlab/" target="_blank" rel="noopener noreferrer">Follow @experimentalengineeringlab on Instagram</a>
+         <h2 class="section-title">Follow the EEL</h2>
+<p class="about-text">Follow the Experimental Engineering Lab on LinkedIn and Instagram for research highlights, project updates, student accomplishments, and a look at the engineering work taking place in the lab.</p>
+<a class="research-link" href="https://www.linkedin.com/company/experimental-engineering-lab/" target="_blank" rel="noopener noreferrer">Follow the EEL on LinkedIn</a>
+<br>
+<a class="research-link" href="https://www.instagram.com/experimentalengineeringlab/" target="_blank" rel="noopener noreferrer">Follow @experimentalengineeringlab on Instagram</a>
 
-                        <h2 class="section-title">In the News</h2>
-            <p class="about-text"><strong>The Well</strong> | October 20, 2026</p>
-            <p class="about-text"><em>These students solve research problems with their hands</em></p>
-            <p class="about-text">UNC-Chapel Hill features COMP 290 and the EEL, where students learn machining, welding, and fabrication while building equipment for research across campus.</p>
-            <a class="research-link" href="https://www.unc.edu/posts/2026/10/20/these-students-solve-research-problems-with-their-hands/" target="_blank" rel="noopener noreferrer">Read the UNC-Chapel Hill article</a>
+<h2 class="section-title">In the News</h2>
+<p class="about-text"><strong>College of Arts and Sciences</strong> | December 4, 2026</p>
+<p class="about-text"><em>From the field to the classroom</em></p>
+<p class="about-text">The College of Arts and Sciences features the collaboration between the EEL and Religious Studies, highlighting how fieldwork in Nepal and the engineering work of UNC undergraduates are bringing immersive virtual environments into the classroom.</p>
+<a class="research-link" href="https://college.unc.edu/2026/12/from-the-field-to-the-classroom/" target="_blank" rel="noopener noreferrer">Read the College of Arts and Sciences article</a>
 
-                       <p class="about-text" style="margin-top: 40px;"><strong>The Daily Tar Heel</strong> | September 9, 2026</p>
-            <p class="about-text"><em>Religious studies class transports students to Nepal through virtual reality</em></p>
-            <p class="about-text">The Daily Tar Heel looks at how 3D models and virtual reality developed through the EEL are being used in RELI 283 to bring field research from Nepal into the classroom.</p>
-            <a class="research-link" href="https://dailytarheel.com/480769/lifestyle/religious-studies-class-transports-students-to-nepal-through-virtual-reality/" target="_blank" rel="noopener noreferrer">Read the Daily Tar Heel article</a>
+<p class="about-text" style="margin-top: 40px;"><strong>The Well</strong> | October 20, 2026</p>
+<p class="about-text"><em>These students solve research problems with their hands</em></p>
+<p class="about-text">UNC-Chapel Hill features COMP 290 and the EEL, where students learn machining, welding, and fabrication while building equipment for research across campus.</p>
+<a class="research-link" href="https://www.unc.edu/posts/2026/10/20/these-students-solve-research-problems-with-their-hands/" target="_blank" rel="noopener noreferrer">Read the UNC-Chapel Hill article</a>
+
+<p class="about-text" style="margin-top: 40px;"><strong>The Daily Tar Heel</strong> | September 9, 2026</p>
+<p class="about-text"><em>Religious studies class transports students to Nepal through virtual reality</em></p>
+<p class="about-text">The Daily Tar Heel looks at how 3D models and virtual reality developed through the EEL are being used in RELI 283 to bring field research from Nepal into the classroom.</p>
+<a class="research-link" href="https://dailytarheel.com/480769/lifestyle/religious-studies-class-transports-students-to-nepal-through-virtual-reality/" target="_blank" rel="noopener noreferrer">Read the Daily Tar Heel article</a>
             <h2 class="section-title">Facilities and Technical Capabilities</h2>
             <p class="about-text">The EEL continues a long tradition of maintaining the ability to design and build specialized research systems within Computer Science. Its facilities include an electronics laboratory, machine shop, rapid-fabrication space, wet lab, and shielded room.</p>
             <p class="about-text">Current capabilities include:</p>
@@ -4521,7 +4611,7 @@ function getAboutContent() {
             <h2 class="section-title">Four Decades of Research Engineering</h2>
             <p class="about-text">The EEL continues a four-decade tradition of building innovative research systems within UNC Computer Science. The facility traces its origins to the Microelectronics Systems Laboratory, established in the 1980s to support research requiring specialized computing hardware.</p>
             <p class="about-text">Among the best-known systems developed through this tradition were the Pixel-Planes and PixelFlow graphics engines. These were among the fastest real-time rendering systems of their era and were widely recognized for their innovative, massively parallel architectures. Their designs explored concepts such as per-pixel processing and scalable rendering pipelines that later became central to modern graphics processors.</p>
-            <p class="about-text">More recently, the facility was known as the Applied Engineering Lab. In the fall of 2025, Mahaney renamed it the Experimental Engineering Lab to reflect its expanded mission in undergraduate research, hands-on engineering education, and collaboration across campus. The new name also recognizes the lab’s continuing role in designing and building the experimental systems needed to support research at Carolina.</p>
+           <p class="about-text">More recently, the facility was known as the Applied Engineering Lab. In the fall of 2024, Mahaney renamed it the Experimental Engineering Lab to reflect its continuing role in designing and building experimental systems to support research at Carolina. In the fall of 2025, the lab began piloting an approach that combined undergraduate research, hands-on engineering education, and engineering support for faculty research across campus.</p>
             <p class="about-text">The technology has changed, but the underlying purpose of the lab remains the same: important research often requires the ability to engineer and build new systems in-house. Today, the EEL combines that research-engineering tradition with a growing undergraduate program, giving a new generation of students the opportunity to participate directly in creating the tools and technologies that make discovery possible.</p>
 
             <h2 class="section-title">Building a Sustainable Campus Resource</h2>
