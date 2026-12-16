@@ -169,23 +169,157 @@ function readData(){
 }
 const pIn=i=>projects.filter(p=>p.cat===i), team=id=>students.filter(s=>s.projects.includes(id));
 function layout(){
- positions=new Map([['logo',C]]);edges=[];
- const xMax=Math.max(logoRadius+150,(Math.min(C.x,viewW-C.x)-28)*.82), yMax=Math.max(logoRadius+100,Math.min(C.y-30,viewH-C.y-112));
- const catX=Math.min(xMax-110,Math.max(logoRadius+65,xMax*.39)),catY=Math.min(yMax-85,Math.max(logoRadius+52,yMax*.52));
- const projectX=catX+(xMax-catX)*.45,projectY=catY+(yMax-catY)*.49;
- const put=(id,a,rx,ry)=>positions.set(id,{x:C.x+rx*Math.cos(a),y:C.y+ry*Math.sin(a)});
- const angles=new Map();
- // Eight fixed research areas; project count controls each sector's width.
- const weights=categories.map((_,i)=>Math.max(2,pIn(i).length+1));const sum=weights.reduce((a,b)=>a+b,0);let a=-Math.PI/2-TAU*weights[0]/sum/2;
- categories.forEach((_,i)=>{const span=TAU*weights[i]/sum,mid=a+span/2;put('c'+i,mid,catX,catY);edges.push(['logo','c'+i,'cat']);
-   const list=pIn(i);list.forEach((p,j)=>{const pa=mid+((j+.5)/list.length-.5)*span*.84;angles.set(p.id,pa);put(p.id,pa,projectX,projectY);edges.push(['c'+i,p.id,'proj']);});a+=span;});
- // One node per person, anchored to the first current project; other assignments are cross-links.
- for(const p of projects){const list=students.filter(s=>s.projects[0]===p.id);const pa=angles.get(p.id);list.forEach((s,j)=>{const offset=(j-(list.length-1)/2)*.050;put(s.id,pa+offset,xMax,yMax);});}
- for(const s of students)for(const p of s.projects)edges.push([p,s.id,'student']);
- // Separate crowded outer nodes without changing the hierarchy or introducing duplicated people.
- for(let pass=0;pass<45;pass++)for(let i=0;i<students.length;i++)for(let j=i+1;j<students.length;j++){
-   const A=positions.get(students[i].id),B=positions.get(students[j].id);let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy);if(d<.01){dx=1;dy=0;d=1;}if(d<21){const shift=(21-d)*.53;A.x-=dx/d*shift;A.y-=dy/d*shift;B.x+=dx/d*shift;B.y+=dy/d*shift;}}
- for(const s of students){const p=positions.get(s.id);p.x=Math.max(18,Math.min(viewW-18,p.x));p.y=Math.max(18,Math.min(viewH-100,p.y));}
+    positions=new Map([['logo',C]]);
+    edges=[];
+
+    const catR=logoRadius+60;
+
+    const outerX=Math.max(
+        catR+100,
+        (Math.min(C.x,viewW-C.x)-28)*.82
+    );
+
+    const outerY=Math.min(
+        C.y-65,
+        viewH-C.y-95
+    );
+
+    const projectX=catR+(outerX-catR)*.50;
+
+    const projectY=Math.min(
+        outerY-25,
+        Math.max(
+            catR+60,
+            catR+(outerY-catR)*.58
+        )
+    );
+
+    const start=-Math.PI/2-Math.PI/8;
+    const categoryAngles=new Map();
+    const projectAngles=new Map();
+
+    // Position a node on a circular or elliptical ring.
+    const put=(id,a,rx,ry)=>{
+        positions.set(id,{
+            x:C.x+rx*Math.cos(a),
+            y:C.y+ry*Math.sin(a)
+        });
+    };
+
+    // Calculate equal-distance positions along an ellipse.
+    function placeRing(items,rx,ry,target){
+        if(!items.length)return;
+
+        const steps=4096;
+        const distances=[0];
+
+        for(let i=1;i<=steps;i++){
+            const a=start+TAU*(i-1)/steps;
+            const b=start+TAU*i/steps;
+
+            distances.push(
+                distances[i-1]+Math.hypot(
+                    rx*(Math.cos(b)-Math.cos(a)),
+                    ry*(Math.sin(b)-Math.sin(a))
+                )
+            );
+        }
+
+        const length=distances[steps];
+
+        function fractionAt(angle){
+            const t=(angle-start)/TAU;
+            const cycle=Math.floor(t);
+            const index=(t-cycle)*steps;
+            const i=Math.min(steps-1,Math.floor(index));
+
+            return cycle+(
+                distances[i]+
+                (distances[i+1]-distances[i])*(index-i)
+            )/length;
+        }
+
+        function angleAt(fraction){
+            const cycle=Math.floor(fraction);
+            const distance=(fraction-cycle)*length;
+
+            let lo=0,hi=steps;
+
+            while(hi-lo>1){
+                const mid=(lo+hi)>>1;
+
+                if(distances[mid]<distance)lo=mid;
+                else hi=mid;
+            }
+
+            const t=(distance-distances[lo])/
+                (distances[hi]-distances[lo]);
+
+            return start+TAU*(
+                cycle+(lo+t)/steps
+            );
+        }
+
+        // Rotate the ring to maintain alignment with parent nodes.
+        const offset=items.reduce((sum,item,i)=>{
+            return sum+fractionAt(target(item))-
+                (i+.5)/items.length;
+        },0)/items.length;
+
+        items.forEach((item,i)=>{
+            const angle=angleAt(
+                offset+(i+.5)/items.length
+            );
+
+            put(item.id,angle,rx,ry);
+            projectAngles.set(item.id,angle);
+        });
+    }
+
+    // Ring 1: Eight equally spaced research categories.
+    categories.forEach((_,i)=>{
+        const angle=-Math.PI/2+i*TAU/categories.length;
+
+        categoryAngles.set(i,angle);
+        put('c'+i,angle,catR,catR);
+
+        edges.push(['logo','c'+i,'cat']);
+    });
+
+    // Ring 2: Equally spaced projects, ordered by category.
+    const orderedProjects=categories.flatMap(
+        (_,i)=>pIn(i)
+    );
+
+    placeRing(
+        orderedProjects,
+        projectX,
+        projectY,
+        p=>categoryAngles.get(p.cat)
+    );
+
+    for(const p of orderedProjects){
+        edges.push(['c'+p.cat,p.id,'proj']);
+    }
+
+    // Ring 3: Equally spaced students, ordered by primary project.
+    const orderedStudents=orderedProjects.flatMap(
+        p=>students.filter(s=>s.projects[0]===p.id)
+    );
+
+    placeRing(
+        orderedStudents,
+        outerX,
+        outerY,
+        s=>projectAngles.get(s.projects[0])
+    );
+
+    // Preserve every student-project connection.
+    for(const s of students){
+        for(const p of s.projects){
+            edges.push([p,s.id,'student']);
+        }
+    }
 }
 const measure=document.createElement('canvas').getContext('2d');
 function wrap(str,size,width,weight=500){if(measure)measure.font=`${weight} ${size}px Inter, Arial, sans-serif`;const lines=[];let line='';for(const word of str.split(/\s+/)){const next=line?line+' '+word:word;if(line&&(measure?measure.measureText(next).width:next.length*size*.55)>width){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
