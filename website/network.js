@@ -276,7 +276,31 @@ function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medall
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{history=[];$('.eel-net-more',root)?.focus({preventScroll:true});});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){if(selection||majorFilter)reset();else closeNetwork();}});
  // No visible hint, button, link, or label is added to the traditional homepage.
- const openFromLogo=e=>{if($('#expandedOverlay')?.classList.contains('active'))return;e.preventDefault();e.stopImmediatePropagation();openNetwork();};medallion.addEventListener('click',openFromLogo,true);if(!medallion.hasAttribute('tabindex'))medallion.tabIndex=0;medallion.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openFromLogo(e);},true);return true;
+  const desktopMode = window.matchMedia(
+     '(min-width: 851px) and (min-height: 651px) and (hover: hover) and (pointer: fine)'
+ );
+
+ const updateDesktopMode = () => {
+     medallion.tabIndex = desktopMode.matches ? 0 : -1;
+     if (!desktopMode.matches && opened) closeNetwork();
+ };
+
+ const openFromLogo = e => {
+     if (!desktopMode.matches) return;
+     if ($('#expandedOverlay')?.classList.contains('active')) return;
+     e.preventDefault();
+     e.stopImmediatePropagation();
+     openNetwork();
+ };
+
+ medallion.addEventListener('click', openFromLogo, true);
+ medallion.addEventListener('keydown', e => {
+     if (e.key === 'Enter' || e.key === ' ') openFromLogo(e);
+ }, true);
+
+ desktopMode.addEventListener('change', updateDesktopMode);
+ updateDesktopMode();
+ return true;
 }
 window.EELNetwork={open(){if(mount())openNetwork();},close:closeNetwork,refresh(){if(opened&&readData()){selection='';majorFilter='';mobileBranch='';resizeGraph();renderLegend();renderMobile();updateCenter();applyHighlight();}}};
 function init(){if(!mount()){const observer=new MutationObserver(()=>{if(mount())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}}
