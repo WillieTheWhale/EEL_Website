@@ -257,7 +257,7 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
    const clone=cleanClone(n.source);const media=$('.research-entry-media',clone),copy=$('.research-entry-copy',clone),collab=$('.research-collaboration',clone),links=$$('.research-link',clone);
    cardBody.append(el('h2','eel-net-project-title',n.title));if(media)cardBody.append(media);if(copy)cardBody.append(copy);
    if(collab){const section=cardSection('Collaboration');for(const strong of $$('strong',collab))strong.remove();section.append(el('p',null,text(collab)));}
-   if(links.length){const section=cardSection('Published Articles or Press');for(const link of links)section.append(link);}
+     if(links.length){const section=cardSection('Publications');for(const link of links)section.append(link);}
    const section=cardSection('Project Team');const members=team(id);if(members.length){for(const student of members)section.append(relatedButton(student.id));}else section.append(el('p',null,'No student team listed.'));
  }else{cardBody.append(el('h2',null,n.title));for(const p of pIn(n.cat))cardBody.append(relatedButton(p.id));}
  cardBody.scrollTop=0;
