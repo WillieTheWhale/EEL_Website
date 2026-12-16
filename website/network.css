@@ -226,3 +226,8 @@ body[data-theme="dark"] #eelNetwork {
         var(--net-glass-bottom) 100%
     );
 }
+/* Responsive network medallion scaling */
+body.eel-network-open #centralMedallion {
+    transform: translate(-50%, -50%)
+        scale(var(--eel-network-logo-scale, 1));
+}
