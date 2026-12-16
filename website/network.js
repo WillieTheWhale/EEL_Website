@@ -231,7 +231,19 @@ function draw(){
      cx:C.x,cy:C.y,r:logoRadius,
      fill:'black'
  },mask);
+ // Mask connection lines inside all node circles.
+ for(const [id,n] of nodes){
+     const p=positions.get(id);
+     const radius=id[0]==='c'?47:
+                  id[0]==='p'?10.3:7.3;
 
+     svg('circle',{
+         cx:p.x,
+         cy:p.y,
+         r:radius,
+         fill:'black'
+     },mask);
+ }
  const layer=svg('g',{
      mask:'url(#eel-net-center-mask)'
  },graph);
