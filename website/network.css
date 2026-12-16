@@ -120,3 +120,16 @@
  #eelNetwork .eel-net-mobile-center:has(.eel-net-center-name){padding:16px}
  #eelNetwork .eel-net-mobile-center{overflow:hidden}
 }
+/* Share the original homepage background */
+#eelNetwork {
+    background: transparent;
+}
+
+/* Hide homepage elements while the network is open */
+body.eel-network-open #cyberspace,
+body.eel-network-open #engineeringNetwork,
+body.eel-network-open #drone-canvas,
+body.eel-network-open #themeToggle,
+body.eel-network-open #chromeCursor {
+    visibility: hidden !important;
+}
