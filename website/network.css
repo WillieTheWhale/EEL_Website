@@ -178,3 +178,50 @@ body[data-theme="dark"].eel-network-open:has(
     filter: drop-shadow(0 0 25px var(--accent-cyan))
             brightness(1.15);
 }
+/* Research network metallic glass surfaces */
+#eelNetwork {
+    --net-glass-top: color-mix(in srgb,
+        var(--bg-gradient-1) 60%, white);
+    --net-glass-middle: color-mix(in srgb,
+        var(--bg-gradient-1) 85%, var(--neural-blue));
+    --net-glass-bottom: color-mix(in srgb,
+        var(--bg-gradient-3) 83%, var(--neural-blue));
+}
+
+/* Dark theme glass surfaces */
+body[data-theme="dark"] #eelNetwork {
+    --net-glass-top: color-mix(in srgb,
+        var(--bg-gradient-3) 58%, var(--neural-blue));
+    --net-glass-middle: color-mix(in srgb,
+        var(--bg-gradient-3) 76%, var(--neural-blue));
+    --net-glass-bottom: color-mix(in srgb,
+        var(--bg-gradient-2) 91%, var(--neural-blue));
+}
+
+/* SVG gradient stops */
+#eelNetwork .eel-net-glass-top {
+    stop-color: var(--net-glass-top);
+}
+
+#eelNetwork .eel-net-glass-middle {
+    stop-color: var(--net-glass-middle);
+}
+
+#eelNetwork .eel-net-glass-bottom {
+    stop-color: var(--net-glass-bottom);
+}
+
+/* Eight research category circles */
+#eelNetwork .eel-net-category-disc {
+    fill: url(#eel-net-category-glass);
+}
+
+/* Selected project or student central circle */
+#eelNetwork .eel-net-center-text {
+    background: linear-gradient(
+        180deg,
+        var(--net-glass-top) 0%,
+        var(--net-glass-middle) 40%,
+        var(--net-glass-bottom) 100%
+    );
+}
