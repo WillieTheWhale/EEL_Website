@@ -190,282 +190,199 @@ function layout(){
     positions=new Map([['logo',C]]);
     edges=[];
 
-    const bounds=ringBounds();
-    const outerX=bounds.rx;
-    const outerY=bounds.ry;
+    const {rx:outerX,ry:outerY}=ringBounds();
+    const extra=Math.max(0,outerY-logoRadius-145.9);
+    const catY=logoRadius+55+extra/3;
+    const projectY=catY+65.3+extra/3;
+    const wide=Math.max(0,outerX-outerY);
+    const catX=catY+Math.min(65,wide*.18);
+    const projectX=projectY+wide*.57;
 
-    const categoryRadius=47;
-    const projectRadius=10.3;
-    const studentRadius=7.3;
-    const gap=8;
-
-    // All three ellipses share the same aspect ratio.
-    const aspect=outerX/outerY;
-
-    // Establish minimum clearance between rings.
-    const minimum=
-        logoRadius+
-        categoryRadius*2+
-        projectRadius*2+
-        studentRadius+
-        gap*3;
-
-    const extra=Math.max(0,outerY-minimum)/3;
-
-    const catY=
-        logoRadius+categoryRadius+gap+extra;
-
-    const projectY=
-        catY+categoryRadius+projectRadius+gap+extra;
-
-    const catX=catY*aspect;
-    const projectX=projectY*aspect;
-
-    const start=-Math.PI/2;
-
-    // Construct an arc-length lookup table.
+    // Arc-length coordinates, measured clockwise from the top.
     function ellipse(rx,ry){
-        const steps=4096;
+        const steps=2048;
         const distances=[0];
 
-        function point(a){
-            return {
-                x:C.x+rx*Math.cos(a),
-                y:C.y+ry*Math.sin(a)
-            };
-        }
+        const point=t=>({
+            x:C.x+rx*Math.sin(t*TAU),
+            y:C.y-ry*Math.cos(t*TAU)
+        });
+
+        let prev=point(0);
 
         for(let i=1;i<=steps;i++){
-            const a=point(start+TAU*(i-1)/steps);
-            const b=point(start+TAU*i/steps);
+            const p=point(i/steps);
 
-            distances.push(
-                distances[i-1]+
-                Math.hypot(b.x-a.x,b.y-a.y)
-            );
+            distances.push(distances[i-1]+
+                Math.hypot(p.x-prev.x,p.y-prev.y));
+
+            prev=p;
         }
 
-        const perimeter=distances[steps];
+        const length=distances[steps];
 
-        return function(fraction){
-            fraction=((fraction%1)+1)%1;
+        function arc(t){
+            const turn=Math.floor(t);
+            const index=(t-turn)*steps;
+            const i=Math.min(steps-1,Math.floor(index));
 
-            const distance=fraction*perimeter;
+            return turn*length+distances[i]+
+                (distances[i+1]-distances[i])*(index-i);
+        }
+
+        function at(s){
+            const turn=Math.floor(s/length);
+            const d=s-turn*length;
 
             let lo=0,hi=steps;
 
             while(hi-lo>1){
                 const mid=(lo+hi)>>1;
 
-                if(distances[mid]<distance)lo=mid;
+                if(distances[mid]<d)lo=mid;
                 else hi=mid;
             }
 
-            const t=(distance-distances[lo])/
-                (distances[hi]-distances[lo]);
+            const t=turn+(lo+(d-distances[lo])/
+                (distances[hi]-distances[lo]))/steps;
 
-            return point(
-                start+TAU*(lo+t)/steps
-            );
-        };
+            return {...point(t),t};
+        }
+
+        return {length,arc,at};
     }
 
-    // Ring 1: eight equally spaced categories.
-    const categoryRing=ellipse(catX,catY);
+    const inner=ellipse(catX,catY);
+    const middle=ellipse(projectX,projectY);
+    const outer=ellipse(outerX,outerY);
 
+    // Keep the eight category nodes symmetric and compact.
     categories.forEach((_,i)=>{
+        const id='c'+i;
+
         positions.set(
-            'c'+i,
-            categoryRing(i/categories.length)
+            id,
+            inner.at(i*inner.length/categories.length)
         );
 
-        edges.push(['logo','c'+i,'cat']);
+        edges.push(['logo',id,'cat']);
     });
 
-    // Rotate a uniformly spaced ring to minimize
-    // the total distance to its connected nodes.
-    function placeRing(items,rx,ry,parents){
+    // Spread crowded nodes locally without rotating the ring.
+    function place(items,ring,minGap){
         if(!items.length)return;
 
-        const ring=ellipse(rx,ry);
-        const trials=Math.max(96,items.length*4);
+        const mean=ring.length/items.length;
+        const gap=Math.min(
+            mean*.90,
+            Math.max(minGap,mean*.48)
+        );
 
-        let bestOffset=0;
-        let bestCost=Infinity;
+        const slots=items.map(item=>item.target);
 
-        for(let t=0;t<trials;t++){
-            const offset=t/trials;
-            let cost=0;
+        for(let pass=0;pass<240;pass++){
+            let worst=0;
 
-            items.forEach((item,i)=>{
-                const p=ring(
-                    offset+i/items.length
-                );
+            for(let i=0;i<slots.length;i++){
+                const j=(i+1)%slots.length;
 
-                for(const id of parents(item)){
-                    const q=positions.get(id);
+                const d=slots[j]+
+                    (j===0?ring.length:0)-slots[i];
 
-                    if(q){
-                        cost+=Math.hypot(
-                            p.x-q.x,p.y-q.y
-                        );
-                    }
+                const deficit=gap-d;
+
+                if(deficit>.001){
+                    slots[i]-=deficit/2;
+                    slots[j]+=deficit/2;
+                    worst=Math.max(worst,deficit);
                 }
-            });
-
-            if(cost<bestCost){
-                bestCost=cost;
-                bestOffset=offset;
             }
+
+            if(worst<.01)break;
         }
 
         items.forEach((item,i)=>{
-            positions.set(
-                item.id,
-                ring(bestOffset+i/items.length)
-            );
+            positions.set(item.id,ring.at(slots[i]));
         });
     }
 
-    // Ring 2: projects grouped by research category.
+    // Keep each project group centered on its own category.
     const orderedProjects=categories.flatMap(
         (_,i)=>pIn(i)
     );
 
-    placeRing(
-        orderedProjects,
-        projectX,
-        projectY,
-        p=>['c'+p.cat]
+    const projectItems=[];
+
+    categories.forEach((_,i)=>{
+        const list=pIn(i);
+
+        const center=middle.arc(
+            positions.get('c'+i).t
+        );
+
+        const prev=middle.arc(
+            positions.get('c'+((i+7)%8)).t-
+            (i===0?1:0)
+        );
+
+        const next=middle.arc(
+            positions.get('c'+((i+1)%8)).t+
+            (i===7?1:0)
+        );
+
+        const half=Math.min(
+            center-prev,next-center
+        )*.46;
+
+        list.forEach((p,j)=>{
+            const offset=list.length===1?0:
+                ((j+.5)/list.length-.5)*2*half;
+
+            projectItems.push({
+                id:p.id,
+                target:center+offset
+            });
+
+            edges.push(['c'+i,p.id,'proj']);
+        });
+    });
+
+    place(projectItems,middle,27);
+
+    // Keep students near their primary project.
+    const studentItems=[];
+
+    const pitch=Math.min(
+        outer.length/Math.max(1,students.length)*.65,
+        36
     );
 
     for(const p of orderedProjects){
-        edges.push(['c'+p.cat,p.id,'proj']);
+        const list=students.filter(
+            s=>s.projects[0]===p.id
+        );
+
+        const center=outer.arc(
+            positions.get(p.id).t
+        );
+
+        list.forEach((s,j)=>{
+            studentItems.push({
+                id:s.id,
+                target:center+
+                    (j-(list.length-1)/2)*pitch
+            });
+        });
     }
 
-    // Ring 3: students grouped by primary project.
-    const orderedStudents=orderedProjects.flatMap(
-        p=>students.filter(
-            s=>s.projects[0]===p.id
-        )
-    );
+    place(studentItems,outer,22);
 
-    placeRing(
-        orderedStudents,
-        outerX,
-        outerY,
-        s=>s.projects
-    );
-
-    // Preserve all project assignments.
+    // Retain every primary and secondary project connection.
     for(const s of students){
         for(const p of s.projects){
             edges.push([p,s.id,'student']);
         }
     }
-
-    // Detect intersections between straight connections.
-    function orientation(a,b,c){
-        return (b.x-a.x)*(c.y-a.y)-
-               (b.y-a.y)*(c.x-a.x);
-    }
-
-    function intersects(a,b,c,d){
-        return (
-            orientation(a,b,c)*
-            orientation(a,b,d)<0
-        )&&(
-            orientation(c,d,a)*
-            orientation(c,d,b)<0
-        );
-    }
-
-    // Evaluate crossings first, connection length second.
-    function score(){
-        let crossings=0;
-        let length=0;
-
-        const segments=edges.map(([from,to])=>({
-            from,to,
-            a:positions.get(from),
-            b:positions.get(to)
-        }));
-
-        for(let i=0;i<segments.length;i++){
-            const e=segments[i];
-
-            length+=Math.hypot(
-                e.a.x-e.b.x,e.a.y-e.b.y
-            );
-
-            for(let j=i+1;j<segments.length;j++){
-                const f=segments[j];
-
-                // Shared endpoints are not crossings.
-                if(
-                    e.from===f.from||
-                    e.from===f.to||
-                    e.to===f.from||
-                    e.to===f.to
-                )continue;
-
-                if(intersects(e.a,e.b,f.a,f.b)){
-                    crossings++;
-                }
-            }
-        }
-
-        return {crossings,length};
-    }
-
-    // Optimize ordering without changing node spacing.
-    function optimize(items,group){
-        let best=score();
-
-        for(let pass=0;pass<4;pass++){
-            let changed=false;
-
-            for(let i=0;i<items.length-1;i++){
-                const a=items[i];
-                const b=items[i+1];
-
-                // Preserve the existing group structure.
-                if(group(a)!==group(b))continue;
-
-                const pa=positions.get(a.id);
-                const pb=positions.get(b.id);
-
-                positions.set(a.id,pb);
-                positions.set(b.id,pa);
-
-                const candidate=score();
-
-                const improved=
-                    candidate.crossings<best.crossings||
-                    (
-                        candidate.crossings===best.crossings&&
-                        candidate.length<best.length-.001
-                    );
-
-                if(improved){
-                    items[i]=b;
-                    items[i+1]=a;
-                    best=candidate;
-                    changed=true;
-                }else{
-                    positions.set(a.id,pa);
-                    positions.set(b.id,pb);
-                }
-            }
-
-            if(!changed)break;
-        }
-    }
-
-    // Improve project and student ordering.
-    optimize(orderedProjects,p=>p.cat);
-    optimize(orderedStudents,s=>s.projects[0]);
-    optimize(orderedProjects,p=>p.cat);
 }
 const measure=document.createElement('canvas').getContext('2d');
 function wrap(str,size,width,weight=500){if(measure)measure.font=`${weight} ${size}px Inter, Arial, sans-serif`;const lines=[];let line='';for(const word of str.split(/\s+/)){const next=line?line+' '+word:word;if(line&&(measure?measure.measureText(next).width:next.length*size*.55)>width){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
