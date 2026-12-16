@@ -80,3 +80,6 @@
  #eelNetwork .eel-net-card-body .research-entry-media img{height:175px}
 }
 @media(prefers-reduced-motion:reduce){#eelNetwork *,#eelNetwork *::before,#eelNetwork *::after{transition:none!important;animation:none!important}}
+#centralMedallion:not(.hidden) {
+    pointer-events: auto;
+}
