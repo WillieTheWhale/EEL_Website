@@ -196,6 +196,26 @@ function draw(){
  layout();
 
  const defs=svg('defs',{},graph);
+   const glassGradient=svg('linearGradient',{
+     id:'eel-net-category-glass',
+     x1:'0%',y1:'0%',
+     x2:'0%',y2:'100%'
+ },defs);
+
+ svg('stop',{
+     offset:'0%',
+     class:'eel-net-glass-top'
+ },glassGradient);
+
+ svg('stop',{
+     offset:'40%',
+     class:'eel-net-glass-middle'
+ },glassGradient);
+
+ svg('stop',{
+     offset:'100%',
+     class:'eel-net-glass-bottom'
+ },glassGradient);
  const mask=svg('mask',{
      id:'eel-net-center-mask',
      maskUnits:'userSpaceOnUse',
