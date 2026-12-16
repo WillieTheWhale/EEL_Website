@@ -108,7 +108,8 @@ const majorPalette = {
   ],
   "HS": [
     "High school research intern",
-    "#d5dbe4"
+    "#B94F64"
+  ]
   ]
 };
 // Optional data-network-category on a project article overrides the mapping above.
