@@ -113,7 +113,7 @@
 #eelNetwork .eel-net-card-body .research-entry-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:none}
 #eelNetwork .eel-net-project-section{margin-top:18px}
 #eelNetwork .eel-net-card-body:not(.eel-net-student-body) .eel-net-project-section>.eel-net-related-heading{margin:0 0 7px;text-transform:none;letter-spacing:.04em;font-size:14px}
-#eelNetwork .eel-net-card-body:not(.eel-net-student-body) .eel-net-project-section>p{margin:0}
+#eelNetwork .eel-net-card-body:not(.eel-net-student-body) .eel-net-project-section>p{margin:0;color:var(--accent-cyan,#6FA0B8)}
 #eelNetwork .eel-net-project-section>a,#eelNetwork .eel-net-project-section>.eel-net-related{display:block;margin:0;padding:4px 0;line-height:1.45;text-align:left}
 @media(max-width:850px),(max-height:650px){
  #eelNetwork .eel-net-headings{position:static;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 auto 18px}
