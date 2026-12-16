@@ -210,11 +210,19 @@ function updateCenter(){
  if(selection){for(const item of centerLines())centerText.append(el('span',`eel-net-center-${item.kind}`,item.value));
  const name=$('.eel-net-center-name',centerText);if(name)name.style.fontSize=`${Math.max(13,Math.min(26,logoRadius*.15, 52-Math.sqrt(name.textContent.length)*3.4))}px`;}
  detail.replaceChildren();if(selection)detail.append(button('More information',()=>openCard(selection),'eel-net-more'));
- headingTotal.textContent=`${projects.length} current/developing projects`;
  const count=k=>text($(`[data-eel-count="${k}"]`));
- const people=$('[data-page="people"]');const hs=people?$$('.people-section',people).find(x=>/high school research interns/i.test(text($('.people-section-title',x)))):null;
+ const people=$('[data-page="people"]');
+ const hs=people?$$('.people-section',people).find(x=>/high school research interns/i.test(text($('.people-section-title',x)))):null;
  const undergrads=count('students'),majors=count('majors'),interns=hs?$$('.person-card',hs).length:0;
- headingStats.textContent='Lab-wide: '+[undergrads&&undergrads!=='—'?`${undergrads} undergraduates`:'',interns?`${interns} interns`:'',majors&&majors!=='—'?`${majors} majors`:''].filter(Boolean).join(' · ');
+ const departments=people?$$('.collaborators-section .collaborator-card',people).length:0;
+
+ headingTotal.innerHTML=`<span>${projects.length}</span> Research Projects`;
+
+ headingStats.innerHTML=`
+     <span>${undergrads}</span> Undergraduates · <span>${interns}</span> High School Interns
+     <br>
+     <span>${majors}</span> Academic Majors · <span>${departments}</span> Collaborating Departments
+ `;
 }
 function resizeGraph(){
  if(!opened)return;
