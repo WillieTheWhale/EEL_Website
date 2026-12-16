@@ -168,80 +168,89 @@ function readData(){
  return true;
 }
 const pIn=i=>projects.filter(p=>p.cat===i), team=id=>students.filter(s=>s.projects.includes(id));
+function ringBounds(){
+    const bottom=Math.max(
+        110,(legend?.offsetHeight||0)+44
+    );
+
+    const rx=(Math.min(
+        C.x,viewW-C.x
+    )-28)*.82;
+
+    const ry=Math.min(
+        C.y-36,
+        viewH-C.y-bottom,
+        rx
+    );
+
+    return {rx,ry};
+}
+
 function layout(){
     positions=new Map([['logo',C]]);
     edges=[];
 
-    const catR=logoRadius+60;
+    const bounds=ringBounds();
+    const outerX=bounds.rx;
+    const outerY=bounds.ry;
 
-    const outerX=Math.max(
-        catR+100,
-        (Math.min(C.x,viewW-C.x)-28)*.82
-    );
+    const categoryRadius=47;
+    const projectRadius=10.3;
+    const studentRadius=7.3;
+    const gap=8;
 
-    const outerY=Math.min(
-        C.y-65,
-        viewH-C.y-95
-    );
+    // All three ellipses share the same aspect ratio.
+    const aspect=outerX/outerY;
 
-    const projectX=catR+(outerX-catR)*.50;
+    // Establish minimum clearance between rings.
+    const minimum=
+        logoRadius+
+        categoryRadius*2+
+        projectRadius*2+
+        studentRadius+
+        gap*3;
 
-    const projectY=Math.min(
-        outerY-25,
-        Math.max(
-            catR+60,
-            catR+(outerY-catR)*.58
-        )
-    );
+    const extra=Math.max(0,outerY-minimum)/3;
 
-    const start=-Math.PI/2-Math.PI/8;
-    const categoryAngles=new Map();
-    const projectAngles=new Map();
+    const catY=
+        logoRadius+categoryRadius+gap+extra;
 
-    // Position a node on a circular or elliptical ring.
-    const put=(id,a,rx,ry)=>{
-        positions.set(id,{
-            x:C.x+rx*Math.cos(a),
-            y:C.y+ry*Math.sin(a)
-        });
-    };
+    const projectY=
+        catY+categoryRadius+projectRadius+gap+extra;
 
-    // Calculate equal-distance positions along an ellipse.
-    function placeRing(items,rx,ry,target){
-        if(!items.length)return;
+    const catX=catY*aspect;
+    const projectX=projectY*aspect;
 
+    const start=-Math.PI/2;
+
+    // Construct an arc-length lookup table.
+    function ellipse(rx,ry){
         const steps=4096;
         const distances=[0];
 
+        function point(a){
+            return {
+                x:C.x+rx*Math.cos(a),
+                y:C.y+ry*Math.sin(a)
+            };
+        }
+
         for(let i=1;i<=steps;i++){
-            const a=start+TAU*(i-1)/steps;
-            const b=start+TAU*i/steps;
+            const a=point(start+TAU*(i-1)/steps);
+            const b=point(start+TAU*i/steps);
 
             distances.push(
-                distances[i-1]+Math.hypot(
-                    rx*(Math.cos(b)-Math.cos(a)),
-                    ry*(Math.sin(b)-Math.sin(a))
-                )
+                distances[i-1]+
+                Math.hypot(b.x-a.x,b.y-a.y)
             );
         }
 
-        const length=distances[steps];
+        const perimeter=distances[steps];
 
-        function fractionAt(angle){
-            const t=(angle-start)/TAU;
-            const cycle=Math.floor(t);
-            const index=(t-cycle)*steps;
-            const i=Math.min(steps-1,Math.floor(index));
+        return function(fraction){
+            fraction=((fraction%1)+1)%1;
 
-            return cycle+(
-                distances[i]+
-                (distances[i+1]-distances[i])*(index-i)
-            )/length;
-        }
-
-        function angleAt(fraction){
-            const cycle=Math.floor(fraction);
-            const distance=(fraction-cycle)*length;
+            const distance=fraction*perimeter;
 
             let lo=0,hi=steps;
 
@@ -255,38 +264,70 @@ function layout(){
             const t=(distance-distances[lo])/
                 (distances[hi]-distances[lo]);
 
-            return start+TAU*(
-                cycle+(lo+t)/steps
+            return point(
+                start+TAU*(lo+t)/steps
             );
-        }
-
-        // Rotate the ring to maintain alignment with parent nodes.
-        const offset=items.reduce((sum,item,i)=>{
-            return sum+fractionAt(target(item))-
-                (i+.5)/items.length;
-        },0)/items.length;
-
-        items.forEach((item,i)=>{
-            const angle=angleAt(
-                offset+(i+.5)/items.length
-            );
-
-            put(item.id,angle,rx,ry);
-            projectAngles.set(item.id,angle);
-        });
+        };
     }
 
-    // Ring 1: Eight equally spaced research categories.
-    categories.forEach((_,i)=>{
-        const angle=-Math.PI/2+i*TAU/categories.length;
+    // Ring 1: eight equally spaced categories.
+    const categoryRing=ellipse(catX,catY);
 
-        categoryAngles.set(i,angle);
-        put('c'+i,angle,catR,catR);
+    categories.forEach((_,i)=>{
+        positions.set(
+            'c'+i,
+            categoryRing(i/categories.length)
+        );
 
         edges.push(['logo','c'+i,'cat']);
     });
 
-    // Ring 2: Equally spaced projects, ordered by category.
+    // Rotate a uniformly spaced ring to minimize
+    // the total distance to its connected nodes.
+    function placeRing(items,rx,ry,parents){
+        if(!items.length)return;
+
+        const ring=ellipse(rx,ry);
+        const trials=Math.max(96,items.length*4);
+
+        let bestOffset=0;
+        let bestCost=Infinity;
+
+        for(let t=0;t<trials;t++){
+            const offset=t/trials;
+            let cost=0;
+
+            items.forEach((item,i)=>{
+                const p=ring(
+                    offset+i/items.length
+                );
+
+                for(const id of parents(item)){
+                    const q=positions.get(id);
+
+                    if(q){
+                        cost+=Math.hypot(
+                            p.x-q.x,p.y-q.y
+                        );
+                    }
+                }
+            });
+
+            if(cost<bestCost){
+                bestCost=cost;
+                bestOffset=offset;
+            }
+        }
+
+        items.forEach((item,i)=>{
+            positions.set(
+                item.id,
+                ring(bestOffset+i/items.length)
+            );
+        });
+    }
+
+    // Ring 2: projects grouped by research category.
     const orderedProjects=categories.flatMap(
         (_,i)=>pIn(i)
     );
@@ -295,31 +336,136 @@ function layout(){
         orderedProjects,
         projectX,
         projectY,
-        p=>categoryAngles.get(p.cat)
+        p=>['c'+p.cat]
     );
 
     for(const p of orderedProjects){
         edges.push(['c'+p.cat,p.id,'proj']);
     }
 
-    // Ring 3: Equally spaced students, ordered by primary project.
+    // Ring 3: students grouped by primary project.
     const orderedStudents=orderedProjects.flatMap(
-        p=>students.filter(s=>s.projects[0]===p.id)
+        p=>students.filter(
+            s=>s.projects[0]===p.id
+        )
     );
 
     placeRing(
         orderedStudents,
         outerX,
         outerY,
-        s=>projectAngles.get(s.projects[0])
+        s=>s.projects
     );
 
-    // Preserve every student-project connection.
+    // Preserve all project assignments.
     for(const s of students){
         for(const p of s.projects){
             edges.push([p,s.id,'student']);
         }
     }
+
+    // Detect intersections between straight connections.
+    function orientation(a,b,c){
+        return (b.x-a.x)*(c.y-a.y)-
+               (b.y-a.y)*(c.x-a.x);
+    }
+
+    function intersects(a,b,c,d){
+        return (
+            orientation(a,b,c)*
+            orientation(a,b,d)<0
+        )&&(
+            orientation(c,d,a)*
+            orientation(c,d,b)<0
+        );
+    }
+
+    // Evaluate crossings first, connection length second.
+    function score(){
+        let crossings=0;
+        let length=0;
+
+        const segments=edges.map(([from,to])=>({
+            from,to,
+            a:positions.get(from),
+            b:positions.get(to)
+        }));
+
+        for(let i=0;i<segments.length;i++){
+            const e=segments[i];
+
+            length+=Math.hypot(
+                e.a.x-e.b.x,e.a.y-e.b.y
+            );
+
+            for(let j=i+1;j<segments.length;j++){
+                const f=segments[j];
+
+                // Shared endpoints are not crossings.
+                if(
+                    e.from===f.from||
+                    e.from===f.to||
+                    e.to===f.from||
+                    e.to===f.to
+                )continue;
+
+                if(intersects(e.a,e.b,f.a,f.b)){
+                    crossings++;
+                }
+            }
+        }
+
+        return {crossings,length};
+    }
+
+    // Optimize ordering without changing node spacing.
+    function optimize(items,group){
+        let best=score();
+
+        for(let pass=0;pass<4;pass++){
+            let changed=false;
+
+            for(let i=0;i<items.length-1;i++){
+                const a=items[i];
+                const b=items[i+1];
+
+                // Preserve the existing group structure.
+                if(group(a)!==group(b))continue;
+
+                const pa=positions.get(a.id);
+                const pb=positions.get(b.id);
+
+                positions.set(a.id,pb);
+                positions.set(b.id,pa);
+
+                const candidate=score();
+
+                const improved=
+                    candidate.crossings<best.crossings||
+                    (
+                        candidate.crossings===best.crossings&&
+                        candidate.length<best.length-.001
+                    );
+
+                if(improved){
+                    items[i]=b;
+                    items[i+1]=a;
+                    best=candidate;
+                    changed=true;
+                }else{
+                    positions.set(a.id,pa);
+                    positions.set(b.id,pb);
+                }
+            }
+
+            if(!changed)break;
+        }
+    }
+
+    // Improve project and student ordering.
+    optimize(orderedProjects,p=>p.cat);
+    optimize(orderedStudents,s=>s.projects[0]);
+    optimize(orderedProjects,p=>p.cat);
 }
 const measure=document.createElement('canvas').getContext('2d');
 function wrap(str,size,width,weight=500){if(measure)measure.font=`${weight} ${size}px Inter, Arial, sans-serif`;const lines=[];let line='';for(const word of str.split(/\s+/)){const next=line?line+' '+word:word;if(line&&(measure?measure.measureText(next).width:next.length*size*.55)>width){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
@@ -381,7 +527,37 @@ function draw(){
  const layer=svg('g',{
      mask:'url(#eel-net-center-mask)'
  },graph);
- for(const [from,to,kind] of edges){const a=positions.get(from),b=positions.get(to);const path=svg('path',{d:`M${a.x} ${a.y} L${b.x} ${b.y}`,class:`eel-net-edge eel-net-edge-${kind}`,'data-a':from,'data-b':to},layer);}
+ for(const [from,to,kind] of edges){
+     const a=positions.get(from);
+     const b=positions.get(to);
+
+     let d=`M${a.x} ${a.y} L${b.x} ${b.y}`;
+
+     const secondary=kind==='student' &&
+         nodes.get(to)?.projects?.[0]!==from;
+
+     if(secondary){
+         const dx=b.x-a.x;
+         const dy=b.y-a.y;
+         const length=Math.hypot(dx,dy);
+
+         if(length>0){
+             const bend=Math.min(24,length*.15);
+
+             const mx=(a.x+b.x)/2-dy/length*bend;
+             const my=(a.y+b.y)/2+dx/length*bend;
+
+             d=`M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
+         }
+     }
+
+     svg('path',{
+         d,
+         class:`eel-net-edge eel-net-edge-${kind}`,
+         'data-a':from,
+         'data-b':to
+     },layer);
+ }
  for(const [id,n] of nodes){const p=positions.get(id),g=svg('g',{},graph);const cat=id[0]==='c',proj=id[0]==='p';activate(g,id,cat?`${n.title} · ${pIn(n.cat).length} projects`:proj?`${n.title} · ${n.status}`:`${n.title} · ${n.major}`,()=>select(id));
    if(cat){svg('circle',{cx:p.x,cy:p.y,r:47,class:'eel-net-category-disc'},g);let lines=wrap(n.title,12.5,83,600);lines.forEach((line,i)=>textSvg(g,p.x,p.y-5+(i-(lines.length-1)/2)*14,line,'eel-net-category-label',12.5));textSvg(g,p.x,p.y+25,`${pIn(n.cat).length} ${pIn(n.cat).length===1?'project':'projects'}`,'eel-net-muted-text',10.5);}
    else if(proj){svg('circle',{cx:p.x,cy:p.y,r:19,fill:'transparent'},g);svg('circle',{cx:p.x,cy:p.y,r:10.3,class:n.status==='Current project'?'eel-net-current':'eel-net-developing'},g);}
@@ -414,14 +590,45 @@ function updateCenter(){
  `;
 }
 function resizeGraph(){
- if(!opened)return;
- const rect=medallion.getBoundingClientRect();viewW=root.clientWidth;viewH=root.clientHeight;
- if(!viewW||!viewH)return;
- logoRadius=(rect.width||Math.min(320,Math.max(180,viewW*.22)))/2;
- C.x=viewW/2;C.y=viewH/2;
- if(rect.width&&rect.height&&Math.abs(rect.left+rect.width/2-viewW/2)<10&&Math.abs(rect.top+rect.height/2-viewH/2)<30){C.x=rect.left+rect.width/2;C.y=rect.top+rect.height/2;}
- desktopCenter.style.setProperty('--eel-center-size',`${logoRadius*2}px`);desktopCenter.style.left=`${C.x}px`;desktopCenter.style.top=`${C.y}px`;
- graph.setAttribute('viewBox',`0 0 ${viewW} ${viewH}`);draw();
+    if(!opened)return;
+
+    viewW=root.clientWidth;
+    viewH=root.clientHeight;
+
+    if(!viewW||!viewH)return;
+
+    C.x=viewW/2;
+    C.y=viewH/2;
+
+    const bounds=ringBounds();
+    const baseR=(medallion.offsetWidth||
+        Math.min(320,Math.max(180,viewW*.22)))/2;
+
+    // Reduce the logo only when vertical space requires it.
+    const reserve=2*47+2*10.3+7.3+24;
+
+    const scale=Math.min(1,Math.max(
+        .1,(bounds.ry-reserve)/baseR
+    ));
+
+    medallion.style.setProperty(
+        '--eel-network-logo-scale',scale
+    );
+
+    logoRadius=baseR*scale;
+
+    desktopCenter.style.setProperty(
+        '--eel-center-size',`${logoRadius*2}px`
+    );
+
+    desktopCenter.style.left=`${C.x}px`;
+    desktopCenter.style.top=`${C.y}px`;
+
+    graph.setAttribute(
+        'viewBox',`0 0 ${viewW} ${viewH}`
+    );
+
+    draw();
 }
 function activeIds(){if(!selection&&!majorFilter)return null;const ids=new Set(['logo']);let p=[],s=[];
  if(majorFilter){s=students.filter(x=>x.majors.includes(majorFilter));p=projects.filter(x=>s.some(y=>y.projects.includes(x.id)));}
@@ -506,3 +713,8 @@ window.EELNetwork={open(){if(mount())openNetwork();},close:closeNetwork,refresh(
 function init(){if(!mount()){const observer=new MutationObserver(()=>{if(mount())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+/* Responsive network medallion scaling */
+body.eel-network-open #centralMedallion {
+    transform: translate(-50%, -50%)
+        scale(var(--eel-network-logo-scale, 1));
+}
