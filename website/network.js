@@ -668,7 +668,7 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
 }
 function openCard(id){if(!nodes.has(id))return;if(!dialog.open){history=[id];renderCard(id);dialog.showModal();}else{history.push(id);renderCard(id);}cardClose.focus();}
 function closeNetwork(){if(!opened)return;if(dialog.open)dialog.close();root.hidden=true;opened=false;for(const item of inerted)item.inert=false;inerted=[];document.body.classList.remove('eel-network-open');if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});}
-function openNetwork(){if(opened)return;if(!readData()){console.warn('[EEL network] Project/member pages are not yet available.');return;}previousFocus=document.activeElement;opened=true;selection='';majorFilter='';mobileBranch='';root.hidden=false;document.body.classList.add('eel-network-open');inerted=Array.from(document.body.children).filter(x=>x!==root&&!x.inert&&!['SCRIPT','STYLE','LINK'].includes(x.tagName));for(const item of inerted)item.inert=true;resizeGraph();renderLegend();renderMobile();updateCenter();applyHighlight();root.focus({preventScroll:true});}
+function openNetwork(){if(opened)return;if(!readData()){console.warn('[EEL network] Project/member pages are not yet available.');return;}previousFocus=document.activeElement;opened=true;selection='';majorFilter='';mobileBranch='';root.hidden=false;document.body.classList.add('eel-network-open');inerted=Array.from(document.body.children).filter(x=>x!==root&&!x.inert&&!['SCRIPT','STYLE','LINK'].includes(x.tagName));for(const item of inerted)item.inert=true;renderLegend();resizeGraph();renderMobile();updateCenter();applyHighlight();root.focus({preventScroll:true});}
 function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medallion)return false;logoUrl=$('.eel-logo-img',medallion)?.src||new URL('EELRedraw.svg',document.baseURI).href;
  root=el('section','eel-network');root.id='eelNetwork';root.hidden=true;root.tabIndex=-1;root.setAttribute('aria-label','EEL research network');
  const headings=el('div','eel-net-headings');const left=el('div','eel-net-heading-left');left.append(el('p','eel-net-kicker','Experimental Engineering Lab'),el('h1','eel-net-heading-title','Explore the research network'));const right=el('div','eel-net-heading-right');headingTotal=el('p','eel-net-heading-total');headingStats=el('p','eel-net-heading-stats');right.append(headingTotal,headingStats);headings.append(left,right);
@@ -709,12 +709,8 @@ function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medall
  updateDesktopMode();
  return true;
 }
-window.EELNetwork={open(){if(mount())openNetwork();},close:closeNetwork,refresh(){if(opened&&readData()){selection='';majorFilter='';mobileBranch='';resizeGraph();renderLegend();renderMobile();updateCenter();applyHighlight();}}};
+window.EELNetwork={open(){if(mount())openNetwork();},close:closeNetwork,refresh(){if(opened&&readData()){selection='';majorFilter='';mobileBranch='';renderLegend();resizeGraph();renderMobile();updateCenter();applyHighlight();}}};
 function init(){if(!mount()){const observer=new MutationObserver(()=>{if(mount())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-/* Responsive network medallion scaling */
-body.eel-network-open #centralMedallion {
-    transform: translate(-50%, -50%)
-        scale(var(--eel-network-logo-scale, 1));
-}
+
