@@ -46,9 +46,10 @@
 #eelNetwork .eel-net-card-body:not(.eel-net-student-body) h2,#eelNetwork .eel-net-card-body:not(.eel-net-student-body) h3{font:600 22px/1.25 Inter,system-ui,sans-serif;color:var(--text-dark,#EDF2F5);margin:0 0 12px;letter-spacing:normal;text-transform:none}
 #eelNetwork .eel-net-card-body:not(.eel-net-student-body) p{font:400 14px/1.55 Inter,system-ui,sans-serif;color:var(--text-dark,#EDF2F5);margin:8px 0;letter-spacing:normal}
 #eelNetwork .eel-net-card-body:not(.eel-net-student-body) a{color:var(--accent-cyan,#6FA0B8);font-size:13px;overflow-wrap:anywhere;text-decoration:underline}
-#eelNetwork .eel-net-project-section a:hover {
+#eelNetwork .eel-net-project-section a {
     border-bottom: none;
     text-decoration: underline;
+    transition: color 0.25s ease;
 }
 #eelNetwork .eel-net-card-body .eel-net-related-heading{font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-cyan,#6FA0B8);margin:18px 0 6px}
 #eelNetwork .eel-net-card-body .research-entry-media{width:100%;max-width:none;margin:0 0 16px;float:none;position:static}
