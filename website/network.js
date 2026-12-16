@@ -192,7 +192,29 @@ function wrap(str,size,width,weight=500){if(measure)measure.font=`${weight} ${si
 function textSvg(parent,x,y,str,cls,size){const t=svg('text',{x,y,'text-anchor':'middle',class:cls,'font-size':size},parent);t.textContent=str;return t;}
 function activate(g,id,label,fn){g.dataset.id=id;g.setAttribute('class','eel-net-node '+(id==='logo'?'eel-net-logo':id[0]==='c'?'eel-net-category':id[0]==='p'?'eel-net-project':'eel-net-student'));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',label);g.addEventListener('click',e=>{e.stopPropagation();fn();});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fn();}});svg('title',{},g).textContent=label;}
 function draw(){
- graph.replaceChildren();layout();const layer=svg('g',{},graph);
+  graph.replaceChildren();
+ layout();
+
+ const defs=svg('defs',{},graph);
+ const mask=svg('mask',{
+     id:'eel-net-center-mask',
+     maskUnits:'userSpaceOnUse',
+     x:0,y:0,width:viewW,height:viewH
+ },defs);
+
+ svg('rect',{
+     x:0,y:0,width:viewW,height:viewH,
+     fill:'white'
+ },mask);
+
+ svg('circle',{
+     cx:C.x,cy:C.y,r:logoRadius,
+     fill:'black'
+ },mask);
+
+ const layer=svg('g',{
+     mask:'url(#eel-net-center-mask)'
+ },graph);
  for(const [from,to,kind] of edges){const a=positions.get(from),b=positions.get(to);const path=svg('path',{d:`M${a.x} ${a.y} L${b.x} ${b.y}`,class:`eel-net-edge eel-net-edge-${kind}`,'data-a':from,'data-b':to},layer);}
  for(const [id,n] of nodes){const p=positions.get(id),g=svg('g',{},graph);const cat=id[0]==='c',proj=id[0]==='p';activate(g,id,cat?`${n.title} · ${pIn(n.cat).length} projects`:proj?`${n.title} · ${n.status}`:`${n.title} · ${n.major}`,()=>select(id));
    if(cat){svg('circle',{cx:p.x,cy:p.y,r:47,class:'eel-net-category-disc'},g);let lines=wrap(n.title,12.5,83,600);lines.forEach((line,i)=>textSvg(g,p.x,p.y-5+(i-(lines.length-1)/2)*14,line,'eel-net-category-label',12.5));textSvg(g,p.x,p.y+25,`${pIn(n.cat).length} ${pIn(n.cat).length===1?'project':'projects'}`,'eel-net-muted-text',10.5);}
@@ -205,7 +227,8 @@ function centerClick(){if(selection||majorFilter){reset();}else closeNetwork();}
 function centerLines(){const n=nodes.get(selection);if(!n)return [];return [{value:n.title,kind:'name'},...(selection[0]==='s'?[{value:n.major,kind:'major'},{value:n.year,kind:'year'}].filter(x=>x.value):[])];}
 function updateCenter(){
  if(!desktopCenter)return;
- centerGlass.hidden=!!selection;centerText.hidden=!selection;centerText.replaceChildren();
+  centerText.hidden=!selection;
+ centerText.replaceChildren();
  desktopCenter.setAttribute('aria-label',selection?'Clear selection':'Return to homepage');
  if(selection){for(const item of centerLines())centerText.append(el('span',`eel-net-center-${item.kind}`,item.value));
  const name=$('.eel-net-center-name',centerText);if(name)name.style.fontSize=`${Math.max(13,Math.min(26,logoRadius*.15, 52-Math.sqrt(name.textContent.length)*3.4))}px`;}
@@ -277,7 +300,10 @@ function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medall
  root=el('section','eel-network');root.id='eelNetwork';root.hidden=true;root.tabIndex=-1;root.setAttribute('aria-label','EEL research network');
  const headings=el('div','eel-net-headings');const left=el('div','eel-net-heading-left');left.append(el('p','eel-net-kicker','Experimental Engineering Lab'),el('h1','eel-net-heading-title','Explore the research network'));const right=el('div','eel-net-heading-right');headingTotal=el('p','eel-net-heading-total');headingStats=el('p','eel-net-heading-stats');right.append(headingTotal,headingStats);headings.append(left,right);
  const wrapper=el('div','eel-net-graph');graph=svg('svg',{viewBox:'0 0 1500 862','aria-label':'Research categories, projects and students'},wrapper);graph.addEventListener('click',()=>reset());
- desktopCenter=button('',centerClick,'eel-net-center-medallion');centerGlass=makeMedallionGlass();centerText=el('div','eel-net-center-text');desktopCenter.append(centerGlass,centerText);wrapper.append(desktopCenter);
+ desktopCenter=button('',centerClick,'eel-net-center-medallion');
+ centerText=el('div','eel-net-center-text');
+ desktopCenter.append(centerText);
+ wrapper.append(desktopCenter);
  window.addEventListener('resize',()=>{if(opened){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeGraph);}});
  mobile=el('div','eel-net-mobile');detail=el('div','eel-net-detail');detail.setAttribute('aria-live','polite');legend=el('div','eel-net-legend');legend.setAttribute('aria-label','Filter by academic major');root.append(headings,wrapper,mobile,detail,legend);
  dialog=el('dialog','eel-net-dialog');dialog.setAttribute('aria-label','Research information');const frame=el('div','eel-net-card-frame');const top=el('div','eel-net-card-top');cardType=el('span','eel-net-card-type');cardClose=button('×',()=>dialog.close(),'eel-net-card-close');cardClose.setAttribute('aria-label','Close information');top.append(cardType,cardClose);cardBody=el('div','eel-net-card-body');const footer=el('div','eel-net-card-footer');cardBack=button('Back',()=>{if(history.length>1){history.pop();renderCard(history.at(-1));}},'eel-net-card-button');footer.append(cardBack,button('Close',()=>dialog.close(),'eel-net-card-button'));frame.append(top,cardBody,footer);dialog.append(frame);root.append(dialog);document.body.append(root);
