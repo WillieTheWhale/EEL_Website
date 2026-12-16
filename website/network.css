@@ -87,9 +87,23 @@
 #eelNetwork .eel-net-headings{position:absolute;z-index:2;top:24px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;pointer-events:none}
 #eelNetwork .eel-net-kicker{font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.19em;color:var(--neural-blue,#95C4D8);margin:0 0 6px}
 #eelNetwork .eel-net-heading-title{font:500 25px/1.25 Inter,system-ui,sans-serif;letter-spacing:normal;color:var(--text-dark,#EDF2F5);margin:0}
-#eelNetwork .eel-net-heading-right{text-align:right}
-#eelNetwork .eel-net-heading-total{font-size:15px;color:var(--chrome-text-4,#A8D4E8);margin:0 0 5px}
-#eelNetwork .eel-net-heading-stats{font-size:12px;color:var(--text-light,#A8B8C4);margin:0}
+#eelNetwork .eel-net-heading-right {
+    text-align: right;
+}
+
+#eelNetwork .eel-net-heading-total,
+#eelNetwork .eel-net-heading-stats {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin: 0;
+}
+
+#eelNetwork .eel-net-heading-right span {
+    color: var(--neural-blue);
+    font-weight: 500;
+}
 #eelNetwork .eel-net-center-medallion{position:absolute;z-index:1;width:var(--eel-center-size,320px);height:var(--eel-center-size,320px);transform:translate(-50%,-50%);padding:0;border-radius:50%;overflow:visible;display:block;isolation:isolate}
 #eelNetwork .eel-net-center-medallion .medallion-glass-container {
     width: 100%;
