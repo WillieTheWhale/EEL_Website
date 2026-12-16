@@ -73,7 +73,17 @@
 @media(prefers-reduced-motion:reduce){#eelNetwork *,#eelNetwork *::before,#eelNetwork *::after{transition:none!important;animation:none!important}}
 
 /* Preserve the original homepage hit target and restore prototype headings. */
-#centralMedallion:not(.hidden){pointer-events:auto}
+@media (min-width: 851px) and (min-height: 651px)
+       and (hover: hover) and (pointer: fine) {
+    #centralMedallion:not(.hidden) {
+        pointer-events: auto;
+    }
+}
+
+#centralMedallion .eel-logo-img:hover,
+#eelNetwork .eel-logo-img:hover {
+    transform: scale(1.10) translateX(-0.4%);
+}
 #eelNetwork .eel-net-headings{position:absolute;z-index:2;top:24px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;pointer-events:none}
 #eelNetwork .eel-net-kicker{font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.19em;color:var(--neural-blue,#95C4D8);margin:0 0 6px}
 #eelNetwork .eel-net-heading-title{font:500 25px/1.25 Inter,system-ui,sans-serif;letter-spacing:normal;color:var(--text-dark,#EDF2F5);margin:0}
