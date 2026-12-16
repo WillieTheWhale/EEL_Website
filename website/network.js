@@ -110,7 +110,7 @@ const majorPalette = {
     "High school research intern",
     "#B94F64"
   ]
-  ]
+
 };
 // Optional data-network-category on a project article overrides the mapping above.
 // For new projects without a category, use Applied Engineering until classified.
