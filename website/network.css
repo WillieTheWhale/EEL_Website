@@ -144,11 +144,33 @@
 }
 
 /* Hide homepage elements while the network is open */
-body.eel-network-open #cyberspace,
+/* Hide homepage elements except the original medallion */
+body.eel-network-open #cyberspace > :not(#centralMedallion),
 body.eel-network-open #engineeringNetwork,
 body.eel-network-open #drone-canvas,
 body.eel-network-open #themeToggle,
 body.eel-network-open #chromeCursor {
-        visibility: hidden !important;
+    visibility: hidden !important;
     opacity: 0 !important;
+}
+
+/* Hide medallion when displaying selected node information */
+body.eel-network-open:has(
+    #eelNetwork .eel-net-center-text:not([hidden])
+) #centralMedallion {
+    opacity: 0 !important;
+}
+
+/* Preserve original logo hover illumination */
+body.eel-network-open:has(.eel-net-center-medallion:hover)
+#centralMedallion .eel-logo-img {
+    filter: drop-shadow(0 0 20px var(--accent-cyan))
+            brightness(1.1);
+}
+
+body[data-theme="dark"].eel-network-open:has(
+    .eel-net-center-medallion:hover
+) #centralMedallion .eel-logo-img {
+    filter: drop-shadow(0 0 25px var(--accent-cyan))
+            brightness(1.15);
 }
