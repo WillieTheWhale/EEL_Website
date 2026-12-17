@@ -2943,7 +2943,9 @@ function getProjectsContent() {
                 `Augmented Aurality explores whether wearable technology can help users focus on a particular speaker in a noisy environment. The prototype uses an array of eight microphones, a Teensy processor, beamforming, and a signal-processing method called imaginary boosting to isolate and amplify sound coming from a selected direction.`,
                 `Students designed custom glasses, electronics, and circuit boards to create a compact wearable prototype. The work addresses the familiar “cocktail party problem” and could contribute to future assistive-listening and augmented-hearing systems.`
             ],
-            collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
+                        collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
                             {
             title: '30-Channel Wavemaker Control Interface',
@@ -2988,7 +2990,10 @@ function getProjectsContent() {
             body: [
                 `This project explores whether a camera mounted behind an OLED display can track where a user is looking, freeing up space inside a virtual reality headset. On current displays, the pixel grid blurs the image and reduces contrast, making it harder to see small pupil movements and the reflections used to estimate gaze.`,
                 `The team is designing a prototype around a thinner AMOLED display with more widely spaced pixels and a near-infrared camera with an interchangeable lens. The prototype will test how much infrared light passes through the display and whether image processing can bring the blur from roughly 60 pixels toward a target of 10 pixels while preserving enough detail to track the eye.`
-            ]
+                       ],
+            collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
                },
         {
             title: 'RC Vehicle Dynamics',
@@ -3017,7 +3022,9 @@ function getProjectsContent() {
                 `This project will use satellite imagery and computer vision to identify signs of potentially unpermitted mining in Liberia. Working with the U.S. Embassy in Monrovia through the U.S. Department of State’s Diplomacy Lab, students will compare images taken over time to flag changes such as new excavations or river dredging.`,
                 `An EEL undergraduate team and a VCAIL graduate student will compare flagged locations with Liberia’s mining permit records. They will build an interactive map to help Liberian officials decide where to conduct field inspections.`
             ],
-            collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
+                       collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
                 {
             title: 'AI Research Discovery Platform',
@@ -3032,7 +3039,9 @@ function getProjectsContent() {
                 `This project will study the connection between brain activity and lower-extremity muscle activity during a dorsiflexion task. Neural oscillations will be measured through electroencephalography while electromyography records the corresponding muscle activity.`,
                 `Students will design and fabricate an adjustable device that safely secures a participant’s foot during a sustained dorsiflexion hold while supporting reliable EMG data collection.`
             ],
-            collaboration: 'Physical Therapy'
+                       collaboration: 'Physical Therapy',
+            link: 'https://www.med.unc.edu/healthsciences/cplunc/',
+            linkText: 'Cassidy Plasticity Laboratory'
         },
         {
             title: 'Virtual Chemistry Lab',
@@ -3040,7 +3049,9 @@ function getProjectsContent() {
                 `The Virtual Chemistry project will combine physical laboratory containers with virtual chemicals in augmented reality. Students could handle real beakers, test tubes, and other laboratory equipment while inexpensive and comparatively safe substances such as water stand in for dangerous, rare, or costly chemicals.`,
                 `Augmented reality would provide the expected colors, reactions, measurements, and other visual effects. The project could expand access to laboratory experiences while allowing students to repeat experiments that would otherwise be unsafe or impractical.`
             ],
-            collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
+                        collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
         {
             title: 'Floating Holographic Display',
@@ -3048,7 +3059,9 @@ function getProjectsContent() {
                 `This project will combine a mirascope with a spatial light modulator to create an interactive floating-image display. The work will require optical experimentation, mechanical design, fabrication, software development, and system calibration.`,
                 `Students will also investigate whether a machine-learning model can adjust the spatial light modulator’s output to compensate for warping, blur, and other distortions produced by the optical system.`
             ],
-            collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
+                       collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
         {
             title: 'Generative AI for Immersive 360° Environments',
@@ -3056,7 +3069,9 @@ function getProjectsContent() {
                 `This project will investigate generative AI systems capable of creating immersive environments from text prompts. Rather than producing a single flat image or conventional video, the long-term goal is to generate a three-dimensional experience through which a user can move, view the scene from different directions, and interact with objects.`,
                 `The first phase will focus on creating a large training dataset using synchronized 360-degree video, high-resolution narrow-field imagery, LiDAR, and other available sensors.`
             ],
-            collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
+                       collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
        
                {
@@ -3067,7 +3082,9 @@ function getProjectsContent() {
                 `Conductivity, temperature, and depth sensors are essential tools in oceanographic research, but commercial CTD systems can be expensive. This project will use OpenCTD, a low-cost, open-source platform whose software, circuit boards, and 3D-printable components are publicly available under an MIT license.`,
                 `Students will fabricate, assemble, calibrate, and test OpenCTD instruments while exploring modifications for specific research applications.`
             ],
-            collaboration: 'Earth, Marine and Environmental Sciences'
+                       collaboration: 'Earth, Marine and Environmental Sciences',
+            link: 'https://oceans.unc.edu/',
+            linkText: 'Carolina Dynamical Oceanography Group (CDOG)'
         },
        
              
@@ -3076,8 +3093,7 @@ function getProjectsContent() {
             body: [
                 `This project explores how consumer camera technology could help physical therapists screen for concussion and traumatic brain injury. The current system combines computer vision-based pupil tracking, standardized oculomotor tests including smooth pursuit, saccades, and convergence, and validated clinical benchmarks from the Vestibular/Ocular Motor Screening assessment (VOMS) to identify movement patterns associated with concussion.`,
                 `The system tracks a user’s eye movements as they follow a visual stimulus, compares the results with clinician-administered reference scores, and provides physical therapists with objective, repeatable oculomotor metrics at the point of care. Future work will explore pupillary light reflex testing, a wearable headset-based form factor, and integration with vestibular and balance assessment.`
-            ],
-            collaboration: 'Physical Therapy'
+                       ]
         },
                
     
