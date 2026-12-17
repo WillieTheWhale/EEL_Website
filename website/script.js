@@ -2837,8 +2837,8 @@ function getProjectsContent() {
                                    image: 'images/RedirectedWalkingNepal.webp',
                       imageAlt: 'Student testing the EEL redirected-walking virtual reality system',
             body: [
-                `Redirected walking allows someone to explore a virtual environment larger than the physical room around them. The EEL system uses translation, rotation, and curvature gains to subtly adjust a participant’s virtual path while boundary-aware software keeps the participant safely inside the laboratory.`,
-                `Students have implemented redirected-walking systems in Unity and Unreal Engine for the Meta Quest 3. Initial testing allowed participants to explore a roughly 50-meter virtual temple environment while remaining within a physical space approximately two meters wide. The next phase will improve path planning, obstacle avoidance, and the integration of multiple large-scale environments captured in Nepal.`
+                `Redirected walking lets people explore virtual places that are larger than the room they’re in. The EEL uses a detailed 3D reconstruction of the Swayambhu temple complex in Nepal to study how someone wearing a headset can walk around the stupa at its real-world scale while following a much smaller path in the lab.`,
+                `The system makes small adjustments to the virtual scene in response to the walker’s position. The team is studying whether cues that fit naturally into the setting, such as a monkey running past, can draw the walker’s attention at the right moment and help steer them away from the edge of the physical walking area.`
             ],
             collaboration: 'Religious Studies'
         },
@@ -2863,8 +2863,8 @@ function getProjectsContent() {
             image: 'images/HeritageExplorer.webp',
             imageAlt: 'Interactive 3D Heritage Explorer environment based on the Swayambhu heritage site in Nepal',
             body: [
-                `This project is developing an Unreal Engine application that allows students, researchers, and the public to explore the EEL’s detailed 3D models of Swayambhu and other culturally significant locations in Nepal. The viewer will bring together optimized models, contextual information, photographs, and other field data in an accessible interactive environment.`,
-                `The goal is to make these extensive datasets useful beyond the VR laboratory while preserving the spatial relationships that are difficult to communicate through conventional photographs, maps, and videos.`
+                              `The Interactive 3D Heritage Explorer lets visitors explore a digital reconstruction of Swayambhu in Nepal on a desktop computer. Built in Unreal Engine, the application uses the EEL’s field scans and photographs to recreate key parts of the site. Visitors can move through the scene and see how shrines, monuments, and pathways relate to one another.`,
+                `The explorer combines the 3D environment with interpretive material about the site. It gives students, researchers, and the public a way to study details and spatial relationships that are difficult to convey through photographs or maps alone.`
             ],
             collaboration: 'Religious Studies'
         },
@@ -2873,8 +2873,8 @@ function getProjectsContent() {
                         image: 'images/SPOT.webp',
             imageAlt: 'Boston Dynamics SPOT robot used for the PAWS assistive navigation project',
             body: [
-                `PAWS, or Personal Autonomous Walking Support, explores how a Boston Dynamics SPOT robot could assist people who need additional support while walking. The current system combines spoken commands, GPS-independent GraphNav localization, LiDAR sensing, stored waypoints, and a specially designed support handle.`,
-                `The robot can guide a user to a selected location, monitor its surroundings, and stop automatically if the user releases the handle. Future work will explore capacitive sensing, improved user controls, and integration with more detailed building maps.`
+                           `PAWS, or Personal Autonomous Walking Support, explores how a Boston Dynamics Spot robot could guide a person with a visual impairment through an indoor space. The team has demonstrated voice-controlled navigation to named locations on a map of Sitterson Hall. Spot uses its map to determine where it is without GPS, and LiDAR helps it detect obstacles along the route.`,
+                `The team is pairing that navigation system with a support handle designed to stop the robot when the user lets go. The goal is to bring spoken destination requests, obstacle detection, and physical guidance together so a user can ask Spot to guide them through the building.`
             ]
         },
         {
@@ -2882,8 +2882,8 @@ function getProjectsContent() {
                         image: 'images/BrooksVR.webp',
             imageAlt: 'Photogrammetry reconstruction of Frederick P. Brooks Jr.’s office',
             body: [
-                `This project is preserving the office of pioneering computer scientist Frederick P. Brooks Jr. as an interactive virtual environment. Students created a detailed photogrammetry model from photographs, processed the resulting geometry through RealityScan, Instant Meshes, and Blender, and brought the optimized environment into Unity for VR.`,
-                `The work has reduced the geometric complexity of individual objects by approximately 89 to nearly 100 percent while maintaining the recognizable appearance of the original office. Continuing research will investigate automated model-processing tools, standardized photography methods, and level-of-detail systems that adjust model complexity according to the viewer’s location.`
+                             `This project preserves the office of Frederick P. Brooks Jr. as a space visitors can explore in virtual reality. Students photographed the office and its furnishings from multiple angles, then used photogrammetry to reconstruct the room and individual objects. They simplified the meshes and cleaned up the textures so the room could run interactively while retaining the details that make it recognizable.`,
+                `The team brought the room and furnishings together in a Unity VR demo. The project uses a room with many different objects and materials to explore how an existing space can be documented, reconstructed, and made accessible as an immersive experience.`
             ]
         },
         {
@@ -2891,8 +2891,8 @@ function getProjectsContent() {
                         image: 'images/SwimmerHand.webp',
             imageAlt: 'Experimental hand models used to study swimming performance',
             body: [
-                `Small changes in finger spacing and hand position can affect the forces produced by a swimmer moving through the water. Students are using 3D-printed hand models, pressure measurements, pitot tubes, and flow visualization to study how finger spacing, wrist angle, and hand orientation influence useful propulsive force.`,
-                `The project combines experimental design, fabrication, instrumentation, and data analysis with the goal of producing findings that can be translated into practical guidance for competitive swimmers.`
+                             `Small changes in finger spacing and wrist angle can affect how much force a swimmer’s hand produces during a stroke. The team uses 3D-printed hand models, pressure measurements, and flow visualization to study how water moves around the hand and between the fingers.`,
+                `The team has fabricated a new four-finger test rig to compare finger positions under controlled conditions. The goal is to determine which positions produce more useful propulsive force and whether those findings can inform technique for competitive swimmers.`
             ],
             collaboration: 'Applied Mathematics, Exercise and Sport Science, and the U.S. Olympic Swim Team',
             link: 'https://www.unc.edu/posts/2024/08/06/tar-heel-experts-unlock-science-behind-swimming/',
@@ -2903,8 +2903,8 @@ function getProjectsContent() {
                         image: 'images/SwimmerGlove.webp',
             imageAlt: 'Hand-position tracking glove with flex sensors and embedded electronics',
             body: [
-                `Originally developed as a second phase of the swimming project, this low-cost sensing glove measures the positions of a user’s fingers and displays a corresponding hand model in Unity. The system uses flex sensors, an Arduino Nano 33, a multiplexed circuit, and MATLAB-based calibration to translate physical hand movements into a live digital representation.`,
-                `The glove could eventually provide real-time feedback that helps swimmers maintain an optimal hand position. Its broader potential includes physical therapy, rehabilitation, and guided home-exercise applications. Current work is focused on improving calibration, reducing sensor drift, adding more complete thumb tracking, and developing a custom circuit board.`
+                               `Originally developed to study a swimmer’s hand position, this low-cost glove now also supports research into hand rehabilitation. Ten flex sensors measure how the fingers bend and spread. An Arduino Nano 33 BLE collects the sensor readings, and a hand model in Unity mirrors the wearer’s movements in real time.`,
+                `The team is refining the glove so it can track a patient’s hand movements during exercises between physical therapy visits. That could give therapists a clearer picture of how a patient’s range of motion changes over time. Students are improving calibration and thumb tracking and designing a custom circuit board to make the glove easier to wear.`
             ],
             collaboration: 'Applied Mathematics, Exercise and Sport Science, and the U.S. Olympic Swim Team'
         },
@@ -2913,8 +2913,8 @@ function getProjectsContent() {
                        image: 'images/AutonomousVehicle.webp',
             imageAlt: 'Biologically controlled autonomous vehicle developed in the EEL',
             body: [
-                `This project investigates how biological movement and other human or animal signals can be used to control autonomous systems. In the initial prototype, a camera and computer-vision system track the movement of a goldfish within different regions of its tank. Those movements are translated into steering and throttle commands for a small robotic vehicle.`,
-                `LiDAR and infrared sensors provide independent safety overrides to prevent collisions. Although the prototype uses a fish, the underlying control architecture could be adapted to eye movement, muscle signals, gestures, or other biological inputs.`
+                               `This project investigates how movement and other biological signals can control a robotic vehicle. In the prototype, a camera tracks a goldfish in a tank mounted on an RC car. The software divides the tank into nine zones and translates the fish’s position into steering and throttle commands. An onboard touchscreen lets the operator start and stop the system without a separate laptop or remote control.`,
+                `LiDAR monitors the area in front of the vehicle, and infrared sensors monitor the rear. These sensors can override movement commands when obstacles are detected. The goldfish provides a way to test the control system with a variable biological input. The same approach could be adapted to inputs such as eye movements, muscle signals, or gestures.`
             ]
         },
         {
@@ -2931,8 +2931,8 @@ function getProjectsContent() {
                         image: 'images/MotorcycleAR.webp',
             imageAlt: 'Mixed-reality instructions guiding a motorcycle assembly task',
             body: [
-                `This project explores how mixed reality can guide someone through a complex mechanical assembly task. Built in Unity for the Meta Quest 3, the system uses reference markers, environmental depth sensing, and context-aware overlays to show users which tools and components are needed and where each part belongs.`,
-                `Users can confirm steps through hand gestures while the system provides instructions in the order required to complete the task. Initial testing demonstrated accurate alignment between virtual instructions and physical motorcycle components while reducing uncertainty during assembly.`
+                              `This project explores how mixed reality can guide someone through a mechanical assembly task. The prototype, built in Unity for the Meta Quest 3, guides users through installing a motorcycle’s front wheel. Reference markers align the instructions with the physical motorcycle, and depth sensing lets real components occlude the overlays so they appear in the correct place.`,
+                `The headset shows which tools and parts are needed, where each part goes, and what to do next. Users confirm each step with a hand gesture, keeping their hands free to work. The motorcycle serves as a test case for using mixed reality to teach other hands-on assembly and maintenance tasks.`
             ]
         },
         {
@@ -2940,9 +2940,8 @@ function getProjectsContent() {
                         image: 'images/AugmentedAurality.webp',
             imageAlt: 'Wearable augmented-hearing prototype developed in the EEL',
             body: [
-                `Augmented Aurality explores whether wearable technology can help users focus on a particular speaker in a noisy environment. The prototype uses an array of eight microphones, a Teensy processor, beamforming, and a signal-processing method called imaginary boosting to isolate and amplify sound coming from a selected direction.`,
-                `Students designed custom glasses, electronics, and circuit boards to create a compact wearable prototype. The work addresses the familiar “cocktail party problem” and could contribute to future assistive-listening and augmented-hearing systems.`
-            ],
+                              `Augmented Aurality explores how wearable technology can help someone focus on a speaker in a noisy room. An array of eight microphones captures sound from different directions, and a Teensy processor uses beamforming and a signal-processing method called imaginary boosting to emphasize sound from the direction the wearer wants to hear.`,
+                `The team has built custom circuit boards and a glasses-mounted test assembly to study how well the system separates a target voice from nearby conversations. The project brings the audio processing and electronics together in a wearable prototype for future assistive-listening research.`
                         collaboration: 'Computer Science',
             link: 'https://www.visualcomputing.ai/',
             linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
