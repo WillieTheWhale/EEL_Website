@@ -2996,6 +2996,18 @@ function getProjectsContent() {
                 `This project uses a hobby-grade RC car as a low-cost platform for studying vehicle dynamics. The team is instrumenting the car with an inertial measurement unit, a wheel-speed sensor, and a steering-angle sensor to record how the vehicle responds to steering inputs.`,
                 `The instrumented car will be used for straight-line driving, steady cornering, and rapid steering changes. Students will compare the measured behavior with vehicle dynamics models and use controlled changes in weight distribution to study how the car’s setup affects handling.`
             ]
+               },
+        {
+            title: 'Remote PIV System for Measuring Iceberg Melt',
+            image: 'images/IcebergMeltWaveTank.webp',
+            imageAlt: 'A block of ice in the EEL wave tank during an iceberg melt experiment',
+            body: [
+                `The EEL and researchers in Earth, Marine and Environmental Sciences are placing 300-pound blocks of ice in the lab’s wave tank to study how water moves around melting ice. The tank lets the team vary wave conditions and observe the flow near the ice under controlled conditions. The project uses particle image velocimetry (PIV), a technique that measures the speed and direction of water flow by tracking illuminated particles across successive images.`,
+                `The wave-tank experiments inform the design of a remotely operated instrument for making similar measurements at an iceberg. The proposed system would use remotely controlled ice drills to anchor the instrument and hold its cameras and lighting steady as it measures the flow where cold meltwater meets the surrounding seawater.`
+            ],
+            collaboration: 'Earth, Marine and Environmental Sciences',
+            link: 'https://oceans.unc.edu/',
+            linkText: 'Carolina Dynamical Oceanography Group (CDOG)'
         }
     ];
     const developmentProjects = [
@@ -3046,16 +3058,11 @@ function getProjectsContent() {
             ],
             collaboration: 'Visual Computing and Augmented Intelligence Lab, Computer Science'
         },
-        {
-            title: 'Remote PIV System for Measuring Iceberg Melt',
-            body: [
-                `This project will develop a remotely operated system that can attach itself rigidly to an iceberg using remotely controlled ice drills. Once secured, the system will use particle-image velocimetry to measure fluid motion at the boundary between cold meltwater and the surrounding seawater.`,
-                `The research will require the integration of underwater robotics, mechanical design, fabrication, cameras, lighting, instrumentation, and remote-control systems capable of operating in a difficult environment.`
-            ],
-            collaboration: 'Earth, Marine and Environmental Sciences'
-        },
+       
                {
             title: 'Low-Cost CTD Sensors for Oceanography',
+                               image: 'images/OpenCTD.webp',
+            imageAlt: 'OpenCTD housing, end cap, and exposed electronics',
             body: [
                 `Conductivity, temperature, and depth sensors are essential tools in oceanographic research, but commercial CTD systems can be expensive. This project will use OpenCTD, a low-cost, open-source platform whose software, circuit boards, and 3D-printable components are publicly available under an MIT license.`,
                 `Students will fabricate, assemble, calibrate, and test OpenCTD instruments while exploring modifications for specific research applications.`
@@ -3229,8 +3236,7 @@ function getProjectsContent() {
     function renderSection(id, title, items, layout) {
         const renderer = layout === 'feature'
             ? renderFeatureEntry
-            : renderTextEntry;
-
+                       : item => item.image ? renderFeatureEntry(item) : renderTextEntry(item);
         const listClass = layout === 'feature'
             ? 'research-feature-list'
             : 'research-text-list';
