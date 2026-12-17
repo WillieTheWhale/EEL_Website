@@ -2942,7 +2942,8 @@ function getProjectsContent() {
             body: [
                               `Augmented Aurality explores how wearable technology can help someone focus on a speaker in a noisy room. An array of eight microphones captures sound from different directions, and a Teensy processor uses beamforming and a signal-processing method called imaginary boosting to emphasize sound from the direction the wearer wants to hear.`,
                 `The team has built custom circuit boards and a glasses-mounted test assembly to study how well the system separates a target voice from nearby conversations. The project brings the audio processing and electronics together in a wearable prototype for future assistive-listening research.`
-                        collaboration: 'Computer Science',
+                            ],        
+                collaboration: 'Computer Science',
             link: 'https://www.visualcomputing.ai/',
             linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
