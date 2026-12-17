@@ -3364,7 +3364,150 @@ function getPeopleContent() {
         'Andy Choe',
         'Meghan Parker'
     ]);
+    // First semester of EEL participation.
+    // Summer sessions are excluded.
 
+    const eelCohorts = {
+        'Fall 2024': [
+            'Andy Choe',
+            'Ethan DeRosa',
+            'Darwin Lemus',
+            'Matias Magallanes',
+            'Sofia Morais',
+            'Meghan Parker',
+            'Elyssa Snively',
+            'Alexander Yevchenko'
+        ],
+
+        'Spring 2025': [
+            'Siera Gashi',
+            'Sanskriti Negi',
+            'Tate Semone'
+        ],
+
+        'Fall 2025': [
+            'Noah Butler',
+            'Matthew Czar',
+            'Lily Foo',
+            'Ethan Hernandez',
+            'William Keffer',
+            'David Majernik',
+            'Matthew Rastovski',
+            'Allen Solomon',
+            'Coleman Stephens',
+            'Fletcher Stuart',
+            'Mihika Tyagi',
+            'Markandeya Yalamanchi',
+            'Alexa Tinajero'
+        ],
+
+        'Spring 2026': [
+            'Ansh Aryan',
+            'Riley Goodwin',
+            'Luke Hyatt',
+            'Toluwani Ilesanmi',
+            'Joseph Sabo',
+            'Alex Salinas',
+            'Ishi Varshney'
+        ],
+
+        'Fall 2026': [
+            'Alexander Caza',
+            'Annie Chang',
+            'Samantha Chang',
+            'Karthik Dundigalla',
+            'Brandon Ge',
+            'Jason Robert Gergler Jr.',
+            'Lillian Gann',
+            'Adrian Hito',
+            'Jesvitha Maria Jayakaran',
+            'Ken Jenkins',
+            'Ethan Kim',
+            'Vedh Krishnan',
+            'Agastya Maheshwari',
+            'Muhammad Zain Zeeshan Malik',
+            'Diya Mouleeswaran',
+            'Nil Zeren Dogan',
+            'Adam Qaimari',
+            'Avneesh Nikhil Tamhankar',
+            'Yuxin Tian',
+            'Cooper Uhl',
+            'Xilun "Yolanda" Wang',
+            'Nichola Wells',
+            'Elina Wunnava',
+            'Kevin Xie',
+            'Avery Yurui Yang'
+        ],
+
+        'Spring 2027': [
+            'Trey Laurore',
+            'Macey Malik'
+        ]
+    };
+
+    function semesterIndex(year, isFall) {
+        return year * 2 + (isFall ? 1 : 0);
+    }
+
+    function renderEELSemesters(member, now = new Date()) {
+        const cohort = Object.keys(eelCohorts).find(function(term) {
+            return eelCohorts[term].includes(member.name);
+        });
+
+        if (!cohort) return '';
+
+        const [season, year] = cohort.split(' ');
+
+        const start = semesterIndex(
+            Number(year),
+            season === 'Fall'
+        );
+
+        // Semester completion dates.
+        // Spring: May 15
+        // Fall: December 15
+
+        const y = now.getFullYear();
+
+        let lastCompleted = semesterIndex(y - 1, true);
+
+        if (now >= new Date(y, 11, 15)) {
+            lastCompleted = semesterIndex(y, true);
+        } else if (now >= new Date(y, 4, 15)) {
+            lastCompleted = semesterIndex(y, false);
+        }
+
+        // Stop counting at graduation.
+
+        const graduation = member.graduation || '';
+        const gradYear = graduation.match(/\b(20\d{2})\b/);
+
+        if (gradYear) {
+            const gradTerm = semesterIndex(
+                Number(gradYear[1]),
+                /December|Fall/i.test(graduation)
+            );
+
+            lastCompleted = Math.min(
+                lastCompleted,
+                gradTerm
+            );
+        }
+
+        const completed = Math.max(
+            0,
+            lastCompleted - start + 1
+        );
+
+        const value = completed === 0
+            ? 'Incoming'
+            : String(completed);
+
+        return '<p class="person-graduation">' +
+            'Semesters Completed in the EEL: ' +
+            value +
+            '</p>';
+    }
     var boltSVG =
         '<svg class="founding-bolt" viewBox="0 0 72 90" ' +
         'xmlns="http://www.w3.org/2000/svg">' +
@@ -4406,7 +4549,7 @@ function getPeopleContent() {
                 '</p>'
             );
         }
-
+        parts.push(renderEELSemesters(member));
        
         parts.push(
             accoladeBadge(member.name),
@@ -4537,6 +4680,7 @@ function getPeopleContent() {
             'Graduated: ',
             member.graduation,
             '</p>',
+            renderEELSemesters(member),
             foundingBadge(member.name),
             renderMemberProjects(member.name),
             '</div>'
