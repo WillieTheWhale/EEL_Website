@@ -3289,7 +3289,7 @@ function getProjectsContent() {
         '<span aria-hidden="true">·</span>',
         '<a href="#past-work">Past Work</a>',
         '</nav>',
-        renderSection('current-projects', 'Current Projects', currentProjects, 'feature'),
+               renderSection('current-projects', 'Current Projects', [...currentProjects].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))), 'feature'),
         renderSection('projects-in-development', 'Projects in Development', developmentProjects, 'text'),
         renderSection('courses', 'Courses and Academic Opportunities', courses, 'text'),
                renderSection('past-work', 'Selected Past Projects', pastProjects, 'feature'),
