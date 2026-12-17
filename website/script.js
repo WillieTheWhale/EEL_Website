@@ -2952,8 +2952,8 @@ function getProjectsContent() {
             image: 'images/Wavemaker.webp',
             imageAlt: 'Thirty-channel wavemaker used for fluid-dynamics research in the EEL',
             body: [
-                `The EEL previously designed and constructed a 30-channel wavemaker for fluid-dynamics research. The current student project is creating a new software interface that allows researchers to control the individual wave channels, construct repeatable wave patterns, and coordinate more complex experimental sequences.`,
-                `The interface will make the existing system easier to operate while allowing researchers to design experiments that would be difficult to conduct through manual control.`
+                               `The EEL built a 30-channel wavemaker for fluid dynamics experiments in a 120-foot wave tank. Students are developing a new control interface that lets researchers operate the channels individually or coordinate them to produce a specified wave pattern.`,
+                `The goal is to let researchers define and repeat wave sequences so they can compare trials under the same conditions. The interface will also make it easier to set up experiments that require more complex wave patterns.`
             ],
             collaboration: 'Applied Mathematics'
         },
@@ -2962,8 +2962,8 @@ function getProjectsContent() {
             image: 'images/RAMPA.webp',
             imageAlt: 'RAMPA augmented-reality interface used to demonstrate and visualize a robotic arm trajectory',
             body: [
-                `RAMPA is an augmented-reality framework that allows users to teach tasks to industrial robotic arms by demonstration. Using a Meta Quest 3 headset, users can demonstrate, record, and visualize robotic trajectories directly within the physical environment without manually moving the robot hardware.`,
-                `The system combines real-time hand mimicry, in-situ simulation, machine-learning model training, and editable virtual waypoints before deploying trained skills to a Universal Robots UR10 arm. In a study involving 20 participants, RAMPA was evaluated against traditional kinesthetic teaching methods across three manipulation tasks, with results showing improvements in operational safety, task efficiency, trajectory smoothness, and user experience.`
+                               `RAMPA lets users teach an industrial robot arm a task by demonstrating it in augmented reality. Wearing a Meta Quest 3, users can record movements, inspect the robot’s simulated path in the physical workspace, and edit waypoints before sending the task to a Universal Robots UR10 arm. The system also shows the robot’s working area, provides accuracy feedback, and detects objects in the workspace.`,
+                `A 20-person study compared RAMPA with physically guiding the robot arm through three manipulation tasks. The study reported improvements in task efficiency, motion smoothness, operational safety, and user experience. The team is extending the system so detected objects can interact with the robot’s digital twin during simulation.`
             ],
             collaboration: 'CoLoRs Lab, Boğaziçi University',
             link: 'https://github.com/dogadogan/rampa',
@@ -3013,6 +3013,49 @@ function getProjectsContent() {
             collaboration: 'Earth, Marine and Environmental Sciences',
             link: 'https://oceans.unc.edu/',
             linkText: 'Carolina Dynamical Oceanography Group (CDOG)'
+                },
+        {
+            title: 'Floating Holographic Display',
+            image: 'images/FloatingHolographicDisplay.webp',
+            imageAlt: 'Ray-tracing simulation showing light paths through a mirascope',
+            body: [
+                `This project explores how a mirascope and a spatial light modulator can create an interactive image that appears to float in midair. The mirascope uses curved mirrors to form a floating image, while the spatial light modulator controls the light entering the system. Students are using Python simulations and Blender models to explore the optical layout and have begun building a bench setup to test the lens, modulator, and mirrors together.`,
+                `The team will use the prototype to measure how the optics distort the floating image. The project also explores whether a machine-learning model can adjust what the modulator displays to compensate for blur and warping.`
+            ],
+            collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
+                },
+        {
+            title: 'Virtual Chemistry Lab',
+            image: 'images/VirtualChemistryLab.webp',
+            imageAlt: 'Virtual beakers pouring into a third beaker in the browser-based chemistry lab prototype',
+            body: [
+                `The Virtual Chemistry Lab explores how mixed reality can make chemistry experiments available when equipment or materials are difficult to access. A Meta Quest headset shows the real room through its cameras and places a virtual lab inside it. Students can look around, reach for virtual beakers using hand tracking, and see animated reactions that change based on the inputs selected for an experiment.`,
+                `The team is developing more reliable ways to pick up, move, and pour between beakers. The longer-term goal is to let students handle real glassware while the headset supplies the visual effects of a reaction, so they can practice familiar lab procedures and repeat experiments without using up materials.`
+            ],
+            collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
+               },
+        {
+            title: 'Dorsiflexion and Corticomuscular Coherence Measurement System',
+            image: 'images/Dorsiflexion-1.webp',
+            imageAlt: 'A foot secured to the instrumented dorsiflexion pedal with a strap and adjustable heel stop',
+            body: [
+                `Difficulty lifting the front of the foot can make it harder to clear the ground while walking after a stroke. This project is developing an instrumented foot pedal to help researchers study how the brain and lower-leg muscles coordinate during that movement, called dorsiflexion, and how that coordination relates to walking recovery.`,
+                `An adjustable heel stop and strap hold the foot in a consistent position while a load cell measures the force a participant applies during a sustained effort. The pedal is designed to let researchers measure that force alongside brain activity recorded with electroencephalography (EEG) and muscle activity recorded with electromyography (EMG).`
+            ],
+            collaboration: 'Physical Therapy',
+            link: 'https://www.med.unc.edu/healthsciences/cplunc/',
+            linkText: 'Cassidy Plasticity Laboratory'
+              },
+        {
+            title: 'AI Research Discovery Platform',
+            body: [
+                `This project is building a searchable map of research at UNC, starting with Computer Science. The team has assembled and cleaned a dataset of about 6,000 publications and built a search tool that matches research topics to faculty members and shows the papers behind each match. The team is also developing natural-language search so users can describe a research question in their own words.`,
+                `The platform is designed to help faculty find collaborators, assemble proposal teams, and identify relevant funding opportunities and calls for papers. A separate view for campus leaders will show research strengths, emerging areas, and overlaps across departments to support planning and investment.`
+            ]
         }
     ];
     const developmentProjects = [
@@ -3026,43 +3069,9 @@ function getProjectsContent() {
             link: 'https://www.visualcomputing.ai/',
             linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
-                {
-            title: 'AI Research Discovery Platform',
-            body: [
-                `This project will create an interactive map of research at UNC, beginning with Computer Science. It will connect faculty, research topics, publications, and projects so users can explore related work and discover opportunities for collaboration.`,
-                `A faculty portal will help researchers find collaborators, assemble teams for major proposals, and identify relevant calls for papers and grant opportunities. A separate portal for campus leaders will show research strengths, emerging areas, gaps, overlap, and potential duplication to support planning and investment.`
-            ]
-        },
-        {
-            title: 'Dorsiflexion and Corticomuscular Coherence Measurement System',
-            body: [
-                `This project will study the connection between brain activity and lower-extremity muscle activity during a dorsiflexion task. Neural oscillations will be measured through electroencephalography while electromyography records the corresponding muscle activity.`,
-                `Students will design and fabricate an adjustable device that safely secures a participant’s foot during a sustained dorsiflexion hold while supporting reliable EMG data collection.`
-            ],
-                       collaboration: 'Physical Therapy',
-            link: 'https://www.med.unc.edu/healthsciences/cplunc/',
-            linkText: 'Cassidy Plasticity Laboratory'
-        },
-        {
-            title: 'Virtual Chemistry Lab',
-            body: [
-                `The Virtual Chemistry project will combine physical laboratory containers with virtual chemicals in augmented reality. Students could handle real beakers, test tubes, and other laboratory equipment while inexpensive and comparatively safe substances such as water stand in for dangerous, rare, or costly chemicals.`,
-                `Augmented reality would provide the expected colors, reactions, measurements, and other visual effects. The project could expand access to laboratory experiences while allowing students to repeat experiments that would otherwise be unsafe or impractical.`
-            ],
-                        collaboration: 'Computer Science',
-            link: 'https://www.visualcomputing.ai/',
-            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
-        },
-        {
-            title: 'Floating Holographic Display',
-            body: [
-                `This project will combine a mirascope with a spatial light modulator to create an interactive floating-image display. The work will require optical experimentation, mechanical design, fabrication, software development, and system calibration.`,
-                `Students will also investigate whether a machine-learning model can adjust the spatial light modulator’s output to compensate for warping, blur, and other distortions produced by the optical system.`
-            ],
-                       collaboration: 'Computer Science',
-            link: 'https://www.visualcomputing.ai/',
-            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
-        },
+                
+       
+       
         {
             title: 'Generative AI for Immersive 360° Environments',
             body: [
