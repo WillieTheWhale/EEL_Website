@@ -2968,6 +2968,34 @@ function getProjectsContent() {
             linkText: 'View the published RAMPA version',
             secondLink: 'https://github.com/nilzerendogan/rampaextended',
             secondLinkText: 'View the active RAMPA development version'
+                },
+        {
+            title: 'Heatmapping Car Buffing',
+            body: [
+                `This project builds a system that tracks a car buffer’s movement and gives users feedback on their technique. An Intel RealSense depth camera mounted on a tripod tracks a fiducial marker attached to the back of the buffer. Unity uses the tracking data to generate a heatmap showing overall coverage, missed areas, and spots where the operator spent the most time.`,
+                `The system is being tested in a detailing shop during paint preparation for ceramic coating. Recordings of an experienced detailer will provide a reference for how the tool moves across a panel and how evenly it covers the surface. The team will use that reference to test whether heatmap feedback helps beginners buff more evenly.`
+            ]
+                },
+        {
+            title: 'Multi-Camera Court Line Calling System',
+            body: [
+                `This project is developing a portable line-calling system for pickleball and tennis. The team has built an initial ball-detection model and is testing how well it works under different court conditions. The system will use court markings to calibrate cameras positioned around the court and combine their views to estimate the ball’s three-dimensional position.`,
+                `The system will compare the estimated bounce location with the court boundaries to determine whether a shot landed in or out. The goal is an affordable setup that players can deploy themselves, with audible line calls and phone replay for close shots.`
+            ]
+                },
+        {
+            title: 'Under-Display Gaze Tracking',
+            body: [
+                `This project explores whether a camera mounted behind an OLED display can track where a user is looking, freeing up space inside a virtual reality headset. On current displays, the pixel grid blurs the image and reduces contrast, making it harder to see small pupil movements and the reflections used to estimate gaze.`,
+                `The team is designing a prototype around a thinner AMOLED display with more widely spaced pixels and a near-infrared camera with an interchangeable lens. The prototype will test how much infrared light passes through the display and whether image processing can bring the blur from roughly 60 pixels toward a target of 10 pixels while preserving enough detail to track the eye.`
+            ]
+               },
+        {
+            title: 'RC Vehicle Dynamics',
+            body: [
+                `This project uses a hobby-grade RC car as a low-cost platform for studying vehicle dynamics. The team is instrumenting the car with an inertial measurement unit, a wheel-speed sensor, and a steering-angle sensor to record how the vehicle responds to steering inputs.`,
+                `The instrumented car will be used for straight-line driving, steady cornering, and rapid steering changes. Students will compare the measured behavior with vehicle dynamics models and use controlled changes in weight distribution to study how the car’s setup affects handling.`
+            ]
         }
     ];
     const developmentProjects = [
@@ -3034,20 +3062,8 @@ function getProjectsContent() {
             ],
             collaboration: 'Earth, Marine and Environmental Sciences'
         },
-        {
-            title: 'FloodLens',
-            body: [
-                `FloodLens is a flood-visualization project that helps homeowners better understand flood risk by turning abstract elevation and storm-surge data into a visual preview on their own home. Users can enter an address or upload an image of a home, and the system uses Street View imagery, computer vision, and reference-object detection to estimate where flood water could reach on the property.`,
-                `Future work will move beyond a two-dimensional overlay by using photogrammetry from a short video or multiple photographs submitted by the homeowner. This would allow the system to reconstruct a rough 3D model of the property and generate a more realistic visualization of flood water around the structure.`
-            ]
-        },
-               {
-            title: 'RC Vehicle Dynamics',
-            body: [
-                `This project will develop a low-cost experimental platform for studying vehicle dynamics using a hobby-grade RC car. The vehicle will be instrumented with an inertial measurement unit, wheel-speed sensor, and steering-angle sensor to collect synchronized measurements of steering input and vehicle response during controlled driving experiments.`,
-                `Straight-line, steady-state cornering, and transient steering tests will be used to characterize the vehicle and compare its measured behavior with simple vehicle-dynamics models. The platform will also support controlled changes to parameters such as weight distribution to investigate how vehicle setup influences handling and dynamic response.`
-            ]
-        },
+       
+             
               {
             title: 'Ocular Response Impairment Screening',
             body: [
@@ -3056,27 +3072,9 @@ function getProjectsContent() {
             ],
             collaboration: 'Physical Therapy'
         },
-                {
-            title: 'Under-Display Gaze Tracking',
-            body: [
-                `This project explores whether a camera mounted behind an OLED display can track where a user is looking, freeing up space in virtual reality headsets. The display's pixel grid blurs the camera image and reduces contrast, making small pupil movements difficult to measure.`,
-                              `Students will build a system to investigate ways to reduce optical blur from about 60 pixels to 10 pixels.`
-            ]
-        },
-        {
-            title: 'Multi-Camera Court Line Calling System',
-            body: [
-                `This project is developing a portable line-calling system for pickleball and tennis using multiple cameras positioned around the court. Computer-vision software will track the ball from several angles and use the court markings to calibrate the cameras and combine their views into an estimate of the ball’s three-dimensional position.`,
-                `The system will compare bounce locations with court boundaries to determine whether a shot is in or out. The goal is to create an affordable, easy-to-deploy system that can provide audio feedback and allow players to review close calls through replay on their phones.`
-                       ]
-        },
-        {
-            title: 'Heatmapping Car Buffing',
-            body: [
-                `This project builds a system that tracks a car buffer’s movement and gives users feedback on their technique. A fiducial marker on the back of the buffer is tracked by an Intel RealSense depth camera on a tripod. The data is turned into a heatmap in Unity that shows missed areas, spots that got too much attention, and overall coverage.`,
-                `We will record a reference dataset of correct technique using an experienced professional detailer, then test the system with beginners to see whether visual feedback helps them learn to buff more evenly.`
-            ]
-        }
+               
+    
+       
     
     ];
     EELStats.projectCount =
@@ -3146,6 +3144,15 @@ function getProjectsContent() {
             body: [
                 `This project developed a reusable toolkit for creating browser-based augmented-reality experiences without requiring users to install a specialized application. The system uses natural images as tracking targets rather than QR codes or AprilTags and was built with A-Frame and MindAR.`,
                 `An administrative dashboard and configuration files allow new experiences to be created and updated without rewriting the underlying software. The system was deployed through GitHub Pages for projects in the EEL and the SN020 makerspace, demonstrating a scalable approach to delivering accessible augmented-reality content.`
+            ]
+                },
+        {
+            title: 'FloodLens 3D',
+            image: 'images/FloodLens3D.webp',
+            imageAlt: 'FloodLens 3D viewer showing simulated floodwater around a reconstructed sample house',
+            body: [
+                `FloodLens 3D helps homeowners visualize what different flood levels could look like at their own house. A short phone video is used to reconstruct a textured 3D model of the home. The user marks ground level and uses the front door as a scale reference, then raises or lowers the water in the interactive model to see where it would reach.`,
+                `Where data is available, the viewer shows scenarios based on USGS records of past floods and FEMA’s mapped flood elevations. Users can also explore a water depth of their choosing. The project grew out of FloodLens 2D, which used an uploaded photo or Google Street View image to estimate the elevation of a home’s first floor.`
             ]
         }
     ];
@@ -3843,7 +3850,7 @@ function getPeopleContent() {
                 heritageExplorer: 'Interactive 3D Heritage Explorer',
                    nepalInterviewTranslation: 'Nepal Interview Transcription and Translation',
         reliable3D: 'Reliable 3D Reconstruction with Radiance Fields',
-        floodLens: 'FloodLens',
+                floodLens: 'FloodLens 3D',
                              rcVehicleDynamics: 'RC Vehicle Dynamics',
         ocularScreening: 'Ocular Response Impairment Screening',
                    underDisplayGazeTracking: 'Under-Display Gaze Tracking',
