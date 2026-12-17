@@ -90,6 +90,10 @@ const majorPalette = {
     "Mathematics – Applied Option",
     "#a0a8ff"
   ],
+    "NEURO": [
+    "Neuroscience",
+    "#359B78"
+  ],
   "MAD": [
     "Media Arts, Design and Technology",
     "#ec9cf4"
@@ -119,6 +123,7 @@ const aliases = [
  [/\bcomputer science\b/i,'CS'], [/\bdata science\b/i,'DS'],
  [/\bmedia arts,? design and technology\b|\bmadtech\b/i,'MAD'],
  [/\bapplied mathematics\b|mathematics\s*[–-]\s*applied option/i,'AM'],
+ [/\bneuroscience\b/i,'NEURO'],
  [/\bengineering physics\b|physics\s*[–-]\s*engineering physics option/i,'EP'],
  [/\bbiochemistry\b/i,'BIOC'], [/\bstatistics(?: and analytics)?\b/i,'STAT'],
  [/\b(?:business administration|business)\b/i,'BUS'], [/\beconomics\b/i,'ECON'],
