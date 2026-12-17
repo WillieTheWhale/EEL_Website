@@ -3825,12 +3825,19 @@ function getPeopleContent() {
             headshot: 'headshots/brandon-ge.png',
             linkedin: 'https://www.linkedin.com/in/brandonyge/'
         },
-        {
+               {
             name: 'Trey Laurore',
             major: 'Biomedical Engineering',
             graduation: 'May 2030',
             headshot: 'headshots/trey-laurore.png',
             linkedin: 'https://www.linkedin.com/in/carlo-d-laurore/'
+        },
+        {
+            name: 'Macey Malik',
+            major: 'Neuroscience',
+            graduation: 'May 2030',
+            headshot: 'headshots/macey-malik.png',
+            linkedin: 'https://www.linkedin.com/in/macey-malik/'
         }
        ];
 
@@ -3907,7 +3914,8 @@ function getPeopleContent() {
     };
 
     const memberProjects = {
-                'Trey Laurore': [{ key: 'spot' }],
+                       'Trey Laurore': [{ key: 'spot' }],
+        'Macey Malik': [{ key: 'swimmerHand' }, { key: 'dorsiflexion' }],
                 'Cooper Uhl': [{ key: 'fishCar' }],
         
                 'Elina Wunnava': [{ key: 'fishCar' }],
