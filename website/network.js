@@ -587,20 +587,26 @@ function updateCenter(){
          centerText.append(more);
      }
 
-     if(name){
-         let size=Math.min(26,logoRadius*.15);
+         if(name){
+         let size=Math.max(
+             13,
+             Math.min(
+                 26,
+                 logoRadius*.15,
+                 52-Math.sqrt(name.textContent.length)*3.4
+             )
+         );
 
-         name.style.lineHeight='1.15';
          name.style.fontSize=`${size}px`;
 
-         const availableHeight=logoRadius*1.45;
-
-         while(
-             centerText.scrollHeight>availableHeight &&
-             size>11
-         ){
-             size-=.5;
-             name.style.fontSize=`${size}px`;
+         if(selection[0]==='p'){
+             while(
+                 centerText.scrollHeight>centerText.clientHeight+1 &&
+                 size>11
+             ){
+                 size-=.5;
+                 name.style.fontSize=`${size}px`;
+             }
          }
      }
  }
@@ -801,51 +807,7 @@ function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medall
  desktopCenter.append(centerText);
  wrapper.append(desktopCenter);
 
- const centerStyle=el('style');
- centerStyle.textContent=`
-     .eel-net-center-text {
-         display:flex;
-         flex-direction:column;
-         align-items:center;
-         justify-content:center;
-         gap:8px;
-         width:76%;
-         max-height:78%;
-         box-sizing:border-box;
-         pointer-events:auto;
-     }
 
-     .eel-net-center-text[hidden] {
-         display:none !important;
-     }
-
-     .eel-net-center-text .eel-net-more {
-         display:inline-block;
-         position:static;
-         background:none;
-         border:none;
-         box-shadow:none;
-         padding:4px 0;
-         margin:4px 0 0;
-         color:#7BAFD4;
-         font-family:inherit;
-         font-size:14px;
-         font-weight:600;
-         line-height:1.2;
-         white-space:nowrap;
-         text-decoration:none;
-         cursor:pointer;
-         pointer-events:auto;
-         flex-shrink:0;
-     }
-
-     .eel-net-center-text .eel-net-more:hover,
-     .eel-net-center-text .eel-net-more:focus-visible {
-         color:#7BAFD4;
-         text-decoration:underline;
-     }
- `;
- document.head.append(centerStyle);
  window.addEventListener('resize',()=>{if(opened){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeGraph);}});
   mobile=el('div','eel-net-mobile');legend=el('div','eel-net-legend');legend.setAttribute('aria-label','Filter by academic major');root.append(headings,wrapper,mobile,legend);
  dialog=el('dialog','eel-net-dialog');dialog.setAttribute('aria-label','Research information');const frame=el('div','eel-net-card-frame');const top=el('div','eel-net-card-top');cardType=el('span','eel-net-card-type');cardClose=button('×',()=>dialog.close(),'eel-net-card-close');cardClose.setAttribute('aria-label','Close information');top.append(cardType,cardClose);cardBody=el('div','eel-net-card-body');const footer=el('div','eel-net-card-footer');cardBack=button('Back',()=>{if(history.length>1){history.pop();renderCard(history.at(-1));}},'eel-net-card-button');footer.append(cardBack,button('Close',()=>dialog.close(),'eel-net-card-button'));frame.append(top,cardBody,footer);dialog.append(frame);root.append(dialog);document.body.append(root);
