@@ -141,6 +141,46 @@ const aliases = [
 ];
 const norm=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
 const byTitle=new Map(Object.entries(categoryByTitle).map(([k,v])=>[norm(k),v]));
+  const courseColor = '#D4A853';
+
+const courseByTitle = new Map(Object.entries({
+    'Remote PIV System for Measuring Iceberg Melt': {
+        'COMP 290': ['Fall 2026']
+    },
+    'Dorsiflexion and Corticomuscular Coherence Measurement System': {
+        'COMP 290': ['Fall 2026']
+    },
+    'Finger-Position Optimization for Swimming': {
+        'COMP 290': ['Fall 2026']
+    },
+    'Biologically Driven Autonomous Vehicle Research': {
+        'COMP 290': ['Fall 2026'],
+        'COMP 495': ['Fall 2025']
+    },
+    'PAWS: SPOT Assistive Navigation Robot': {
+        'COMP 293': ['Spring 2026']
+    },
+    'Boundary-Aware Redirected Walking in Virtual Reality': {
+        'COMP 495': ['Spring 2026', 'Fall 2026'],
+        'RELI 283': ['Fall 2026']
+    },
+    'Scalable 3D Environment Optimization': {
+        'COMP 495': ['Fall 2024', 'Spring 2026', 'Fall 2026'],
+        'RELI 283': ['Fall 2026']
+    },
+    'Interactive 3D Heritage Explorer': {
+        'COMP 495': ['Fall 2025']
+    },
+    'Mixed-Reality Motorcycle Assembly Training': {
+        'COMP 495': ['Spring 2026']
+    },
+    'Uncovering Hidden Mines in Liberia': {
+        'COMP 495': ['Spring 2027 (planned)']
+    },
+    'Opportunities to Combat Marine Debris Using U.S. Technology': {
+        'COMP 495': ['Spring 2027 (planned)']
+    }
+}).map(([title, courses]) => [norm(title), courses]));
 const $=(sel,root=document)=>root.querySelector(sel), $$=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
 const text=(el)=>el?.textContent.trim()||'';
 function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -163,7 +203,7 @@ function readData(){
      const override=article.dataset.networkCategory;
      const cat=override!==undefined?categories.findIndex(c=>norm(c)===norm(override)):(byTitle.get(norm(title))??-1);
      if(cat<0)console.warn('[EEL network] Assign a research area to:',title);
-     p.push({id:'p'+p.length,title,status,cat:cat<0?0:cat,source:article,photo:$('img',article)?.getAttribute('src')||''});
+         p.push({id:'p'+p.length,title,status,cat:cat<0?0:cat,source:article,photo:$('img',article)?.getAttribute('src')||'',courses:courseByTitle.get(norm(title))||{}});
    }
  }
  if(!p.length)return false;
@@ -491,7 +531,23 @@ function draw(){
  }
  for(const [id,n] of nodes){const p=positions.get(id),g=svg('g',{},graph);const cat=id[0]==='c',proj=id[0]==='p';activate(g,id,cat?`${n.title} · ${pIn(n.cat).length} projects`:proj?`${n.title} · ${n.status}`:`${n.title} · ${n.major}`,()=>select(id));
    if(cat){svg('circle',{cx:p.x,cy:p.y,r:47,class:'eel-net-category-disc'},g);let lines=wrap(n.title,12.5,83,600);lines.forEach((line,i)=>textSvg(g,p.x,p.y-5+(i-(lines.length-1)/2)*14,line,'eel-net-category-label',12.5));textSvg(g,p.x,p.y+25,`${pIn(n.cat).length} ${pIn(n.cat).length===1?'project':'projects'}`,'eel-net-muted-text',10.5);}
-   else if(proj){svg('circle',{cx:p.x,cy:p.y,r:19,fill:'transparent'},g);svg('circle',{cx:p.x,cy:p.y,r:10.3,class:n.status==='Current project'?'eel-net-current':'eel-net-developing'},g);}
+      else if(proj){
+       svg('circle',{
+           cx:p.x,cy:p.y,r:19,fill:'transparent'
+       },g);
+
+       const current=n.status==='Current project';
+
+       const disc=svg('circle',{
+           cx:p.x,cy:p.y,r:10.3,
+           class:current?'eel-net-current':'eel-net-developing'
+       },g);
+
+       if(Object.keys(n.courses).length){
+           disc.style.stroke=courseColor;
+           if(current) disc.style.fill=courseColor;
+       }
+   }
    else {const colors=n.majors.map(m=>majorPalette[m][1]);if(!colors.length)colors.push('#a9b0bc');svg('circle',{cx:p.x,cy:p.y,r:15,fill:'transparent'},g);if(colors.length===1)svg('circle',{cx:p.x,cy:p.y,r:7.3,fill:colors[0],class:'eel-net-student-disc'},g);else{colors.forEach((color,i)=>{const a=TAU*i/colors.length-Math.PI/2,b=TAU*(i+1)/colors.length-Math.PI/2;const r=7.3;svg('path',{d:`M${p.x},${p.y} L${p.x+r*Math.cos(a)},${p.y+r*Math.sin(a)} A${r},${r} 0 ${b-a>Math.PI?1:0},1 ${p.x+r*Math.cos(b)},${p.y+r*Math.sin(b)} Z`,fill:color},g);});svg('circle',{cx:p.x,cy:p.y,r:7.3,fill:'none',class:'eel-net-student-disc'},g);}}
  }
  updateCenter();applyHighlight();
@@ -571,7 +627,44 @@ function activeIds(){if(!selection&&!majorFilter)return null;const ids=new Set([
 function applyHighlight(){const ids=activeIds();for(const n of $$('.eel-net-node',graph))n.classList.toggle('eel-net-dim',!!ids&&!ids.has(n.dataset.id));for(const e of $$('.eel-net-edge',graph))e.classList.toggle('eel-net-dim',!!ids&&!(ids.has(e.dataset.a)&&ids.has(e.dataset.b)));for(const b of $$('button',legend)){b.setAttribute('aria-pressed',String(b.dataset.major===majorFilter));b.classList.toggle('eel-net-filter-dim',!!majorFilter&&b.dataset.major!==majorFilter);}}
 function select(id){selection=selection===id?'':id;majorFilter='';if(!selection)mobileBranch='';else if(id[0]!=='s')mobileBranch=id;updateCenter();applyHighlight();renderMobile();}
 function reset(){selection='';majorFilter='';mobileBranch='';updateCenter();applyHighlight();renderMobile();}
-function renderLegend(){legend.replaceChildren();for(const [k,[label,color]] of Object.entries(majorPalette)){if(k==='HS'&&!students.some(s=>s.hs))continue;const b=button(label,()=>{if(majorFilter===k)reset();else{majorFilter=k;selection='';mobileBranch='';updateCenter();applyHighlight();renderMobile();}},'eel-net-filter');b.dataset.major=k;b.setAttribute('aria-pressed','false');const swatch=el('span','eel-net-swatch');swatch.style.backgroundColor=color;b.prepend(swatch);legend.append(b);}}
+function renderLegend(){
+    legend.replaceChildren();
+
+    if (projects.some(p => Object.keys(p.courses).length)) {
+        const key = el('span', 'eel-net-filter',
+            'Curriculum-integrated project');
+        key.style.pointerEvents = 'none';
+
+        const swatch = el('span', 'eel-net-swatch');
+        swatch.style.backgroundColor = courseColor;
+        key.prepend(swatch);
+        legend.append(key);
+    }
+
+    for (const [k,[label,color]] of Object.entries(majorPalette)) {
+        if (k==='HS' && !students.some(s=>s.hs)) continue;
+
+        const b=button(label,()=>{
+            if(majorFilter===k) reset();
+            else {
+                majorFilter=k;
+                selection='';
+                mobileBranch='';
+                updateCenter();
+                applyHighlight();
+                renderMobile();
+            }
+        },'eel-net-filter');
+
+        b.dataset.major=k;
+        b.setAttribute('aria-pressed','false');
+
+        const swatch=el('span','eel-net-swatch');
+        swatch.style.backgroundColor=color;
+        b.prepend(swatch);
+        legend.append(b);
+    }
+}
 function renderMobile(){mobile.replaceChildren();const center=button('',centerClick,'eel-net-mobile-center');if(selection){for(const l of centerLines())center.append(el('span',`eel-net-center-${l.kind}`,l.value));center.setAttribute('aria-label','Clear selection');}else{const glass=makeMedallionGlass();center.append(glass);center.setAttribute('aria-label','Return to homepage');}mobile.append(center);
  const list=el('div','eel-net-mobile-list');const allowed=activeIds();const add=(id,label)=>{const b=button(label,()=>select(id),'eel-net-mobile-node');if(id===selection)b.setAttribute('aria-pressed','true');list.append(b);};
  if(!mobileBranch){for(let i=0;i<categories.length;i++){const count=pIn(i).filter(p=>!majorFilter||allowed?.has(p.id)).length;if(count||!majorFilter)add('c'+i,`${categories[i]} · ${count} projects`);}}
@@ -629,6 +722,12 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
    if (relatedLinks.length) {
        const section = cardSection('Related Links');
        for (const link of relatedLinks) section.append(link);
+   }
+     if (Object.keys(n.courses).length) {
+       const section = cardSection('Curriculum Integration');
+       for (const [course, semesters] of Object.entries(n.courses)) {
+           section.append(el('p', null, course + ' — ' + semesters.join(', ')));
+       }
    }
    const section=cardSection('Project Team');const members=team(id);if(members.length){for(const student of members)section.append(relatedButton(student.id));}else section.append(el('p',null,'No student team listed.'));
  }else{cardBody.append(el('h2',null,n.title));for(const p of pIn(n.cat))cardBody.append(relatedButton(p.id));}
