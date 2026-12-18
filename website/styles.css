@@ -1718,19 +1718,14 @@ body[data-theme="dark"] .linkedin-link:hover .linkedin-icon {
     flex-shrink: 0;
 }
 
-.person-details {
-    font-size: 12px;
-    color: var(--text-dark);
-    font-weight: 300;
-    line-height: 1.35;
-}
-
+.person-details,
 .person-graduation {
-    font-size: 11px;
-    color: var(--text-dark);
-    opacity: 1;
-    margin-bottom: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
     line-height: 1.35;
+    color: var(--text-dark);
+    margin: 0 0 2px;
 }
 
 .featured-card .person-bio {
