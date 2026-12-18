@@ -583,7 +583,7 @@ function resizeGraph(){
     viewH=root.clientHeight;
 
     if(!viewW||!viewH)return;
-
+    detail.style.bottom = `${legend.offsetHeight + 8}px`;
     C.x=viewW/2;
     C.y=viewH/2;
 
