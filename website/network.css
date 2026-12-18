@@ -28,7 +28,26 @@
 #eelNetwork .eel-net-center-major{fill:var(--accent-cyan,#6FA0B8);color:var(--accent-cyan,#6FA0B8)}
 #eelNetwork .eel-net-center-year{fill:var(--text-light,#A8B8C4);color:var(--text-light,#A8B8C4)}
 #eelNetwork .eel-net-detail{min-height:24px;text-align:center;color:var(--text-light,#A8B8C4);font-size:12px;padding:2px 12px;flex:none}
-#eelNetwork .eel-net-more{color:var(--accent-cyan,#6FA0B8);text-decoration:underline;text-underline-offset:3px;padding:4px 8px;font-size:12px}
+#eelNetwork .eel-net-center-text .eel-net-more {
+    color: #7BAFD4;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    padding: 0;
+    margin: 4px 0 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#eelNetwork .eel-net-center-text .eel-net-more:hover,
+#eelNetwork .eel-net-center-text .eel-net-more:focus-visible {
+    text-decoration: underline;
+}
 #eelNetwork .eel-net-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 7px;max-width:1500px;padding:8px 20px 15px;flex:none}
 #eelNetwork .eel-net-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:6px;padding:5px 8px;color:var(--text-light,#A8B8C4);font-size:11px;transition:opacity .18s,background-color .18s}
 #eelNetwork .eel-net-filter:hover,#eelNetwork .eel-net-filter[aria-pressed="true"]{background:var(--glass-white,rgba(111,160,184,.08));border-color:var(--accent-cyan,#6FA0B8);color:var(--text-dark,#EDF2F5)}
