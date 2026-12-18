@@ -2966,10 +2966,10 @@ function getProjectsContent() {
                 `A 20-person study compared RAMPA with physically guiding the robot arm through three manipulation tasks. The study reported improvements in task efficiency, motion smoothness, operational safety, and user experience. The team is extending the system so detected objects can interact with the robot’s digital twin during simulation.`
             ],
             collaboration: 'CoLoRs Lab, Boğaziçi University',
-            link: 'https://github.com/dogadogan/rampa',
-            linkText: 'View the published RAMPA version',
+                       link: 'https://github.com/dogadogan/rampa',
+            linkText: 'View the RAMPA research release on GitHub',
             secondLink: 'https://github.com/nilzerendogan/rampaextended',
-            secondLinkText: 'View the active RAMPA development version'
+            secondLinkText: 'View the RAMPA development repository on GitHub'
                 },
         {
             title: 'Heatmapping Car Buffing',
@@ -3056,20 +3056,36 @@ function getProjectsContent() {
                 `This project is building a searchable map of research at UNC, starting with Computer Science. The team has assembled and cleaned a dataset of about 6,000 publications and built a search tool that matches research topics to faculty members and shows the papers behind each match. The team is also developing natural-language search so users can describe a research question in their own words.`,
                 `The platform is designed to help faculty find collaborators, assemble proposal teams, and identify relevant funding opportunities and calls for papers. A separate view for campus leaders will show research strengths, emerging areas, and overlaps across departments to support planning and investment.`
             ]
+              },
+        {
+            title: 'Nepal Interview Transcription and Translation',
+            body: [
+                `This project is developing Swayambhu Stories, a searchable archive of interviews and other recordings documenting Nepal’s historic Swayambhu heritage site. The archive makes these materials easier for community members and researchers to explore while preserving the original recordings.`,
+                `The archive generates timestamped transcripts and English translations for Nepali interviews. Visitors can search by keyword or ask a question in plain language, then jump directly to the matching moment in a recording.`
+            ]
         }
     ];
     const developmentProjects = [
-                {
+                     {
             title: 'Uncovering Hidden Mines in Liberia',
+            image: 'images/DiplomacyLab.webp',
             body: [
-                `This project will use satellite imagery and computer vision to identify signs of potentially unpermitted mining in Liberia. Working with the U.S. Embassy in Monrovia through the U.S. Department of State’s Diplomacy Lab, students will compare images taken over time to flag changes such as new excavations or river dredging.`,
-                `An EEL undergraduate team and a VCAIL graduate student will compare flagged locations with Liberia’s mining permit records. They will build an interactive map to help Liberian officials decide where to conduct field inspections.`
+                `This Diplomacy Lab project leverages open-source geospatial intelligence (GEOINT) and remote sensing to bring transparency to Liberia's mining sector. Student researchers will analyze satellite imagery (e.g., Google Earth, Sentinel-2, Planet Labs) with GIS and AI tools to identify, quantify, and map mining footprints nationwide.`
             ],
-                       collaboration: 'Computer Science',
+            collaboration: 'Computer Science',
             link: 'https://www.visualcomputing.ai/',
             linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
         },
-                
+                {
+            title: 'Opportunities to Combat Marine Debris Using U.S. Technology',
+            image: 'images/DiplomacyLab.webp',
+            body: [
+                `The final product will provide a clear, evidence-based roadmap connecting American business opportunity with smart foreign assistance investment.`
+            ],
+            collaboration: 'Computer Science',
+            link: 'https://www.visualcomputing.ai/',
+            linkText: 'Visual Computing and Augmented Intelligence Lab (VCAIL)'
+        },        
        
        
         {
@@ -3100,8 +3116,8 @@ function getProjectsContent() {
               {
             title: 'Ocular Response Impairment Screening',
             body: [
-                `This project explores how consumer camera technology could help physical therapists screen for concussion and traumatic brain injury. The current system combines computer vision-based pupil tracking, standardized oculomotor tests including smooth pursuit, saccades, and convergence, and validated clinical benchmarks from the Vestibular/Ocular Motor Screening assessment (VOMS) to identify movement patterns associated with concussion.`,
-                `The system tracks a user’s eye movements as they follow a visual stimulus, compares the results with clinician-administered reference scores, and provides physical therapists with objective, repeatable oculomotor metrics at the point of care. Future work will explore pupillary light reflex testing, a wearable headset-based form factor, and integration with vestibular and balance assessment.`
+                              `This project is developing a camera-based system that measures eye movements during tasks used in concussion screening. The prototype uses computer vision to track the pupil while a participant follows a moving target, shifts their gaze between targets, or focuses on a target as it moves closer.`,
+                `The project aims to help researchers compare camera-based measurements with clinician-administered assessments and evaluate whether those measurements could support future screening tools.`
                        ]
         },
                
