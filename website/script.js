@@ -2104,9 +2104,12 @@ const EELRouteManager = {
 const _contentCache = {};
 const EELStats = {
     studentCount: 0,
-    projectCount: 0,
+        projectCount: 0,
+    currentProjectCount: 0,
+    developingProjectCount: 0,
     courseCount: 0,
     collaboratorCount: 0,
+    collaboratingAreaNames: [],
     majorCounts: []
 };
 
@@ -3125,8 +3128,9 @@ function getProjectsContent() {
        
     
     ];
-    EELStats.projectCount =
-        currentProjects.length + developmentProjects.length;
+       EELStats.currentProjectCount = currentProjects.length;
+    EELStats.developingProjectCount = developmentProjects.length;
+    EELStats.projectCount = EELStats.currentProjectCount + EELStats.developingProjectCount;
     const courses = [
               {
             title: 'COMP 290: Introduction to Applied Engineering',
@@ -4495,8 +4499,8 @@ function getPeopleContent() {
     });
 
     EELStats.studentCount = currentMembers.length;
-    EELStats.collaboratorCount = collaboratingAreas.length;
-
+       EELStats.collaboratingAreaNames = collaboratingAreas.map(area => area.name);
+    EELStats.collaboratorCount = EELStats.collaboratingAreaNames.length;
        EELStats.majorCounts = Object.entries(majorCounts).sort(function(a, b) {
         return a[0].localeCompare(b[0]);
     });
@@ -4734,14 +4738,15 @@ function getAboutContent() {
                 <em>“I want to use research to impact students, not use students to impact research.”</em>
                 <span style="display: block; margin-top: 12px;">— Jim Mahaney</span>
             </p>
-            <div class="about-stats">
+                       <div class="about-stats">
                 <div class="about-stat">
                     <strong class="about-stat-number">${EELStats.studentCount}</strong>
-                   <span class="about-stat-label">Current Undergraduate Research Engineers</span>
+                    <span class="about-stat-label">Undergraduate Research Engineers</span>
                 </div>
                 <div class="about-stat">
                     <strong class="about-stat-number">${EELStats.projectCount}</strong>
-                    <span class="about-stat-label">Current and Developing Projects</span>
+                    <span class="about-stat-label">Research Projects</span>
+                    <span class="about-stat-label">${EELStats.currentProjectCount} current, ${EELStats.developingProjectCount} in development</span>
                 </div>
                 <div class="about-stat">
                     <strong class="about-stat-number">${EELStats.collaboratorCount}</strong>
@@ -4749,7 +4754,7 @@ function getAboutContent() {
                 </div>
             </div>
 
-             <h2 class="section-title" style="text-align: center;">Student Majors</h2>
+            <h2 class="section-title" style="text-align: center;">Student Majors and Tracks</h2>
                       <p class="about-text" style="text-align: center;">EEL undergraduate research engineers represent a broad range of academic programs across Carolina.</p>
                                                            <ul class="requirements-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 80px; max-width: 760px; margin: 0 auto; padding-left: 0; text-align: left;">
                 ${majorList}
@@ -4771,7 +4776,7 @@ function getAboutContent() {
                      style="height: auto; aspect-ratio: auto; object-fit: contain;">
             </div>
             <p class="about-text">Students in the EEL do more than observe research or perform routine laboratory tasks. They help define problems, design components, fabricate parts, develop software, integrate systems, collect data, troubleshoot failures, and present their results. Some projects begin with the needs of faculty researchers, while others originate with students who bring their own ideas to the lab.</p>
-            <p class="about-text">This approach gives students experience with the complete process of research engineering: moving from a question or idea to a working system, testing it, learning from what fails, and improving the design. Along the way, students develop practical skills in machining, welding, electronics, rapid prototyping, robotics, sensing, programming, 3D modeling, and immersive technologies.</p>
+                        <p class="about-text">The EEL currently supports work involving ${new Intl.ListFormat('en-US').format(EELStats.collaboratingAreaNames)}.</p>
             <p class="about-text">Research opportunities are complemented by credit-bearing courses and independent studies, allowing students to develop technical skills while contributing to active research. These experiences help prepare students for careers, graduate study, entrepreneurship, and future work in laboratories where progress depends on being able to build something that has never existed before.</p>
             <div class="research-entry-media" style="max-width:1200px; margin:28px auto 42px;">
                               <img src="images/GloveDemo.webp" alt="EEL students demonstrating a hand-position tracking glove during an open house" width="1600" height="1000" loading="lazy" decoding="async">
