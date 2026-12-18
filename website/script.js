@@ -4339,6 +4339,10 @@ function getPeopleContent() {
             url: 'https://amath.unc.edu/'
         },
         {
+            name: 'Biomedical Engineering',
+            url: 'https://bme.unc.edu/'
+        },
+        {
             name: 'Exercise and Sport Science',
             url: 'https://exss.unc.edu/'
         },
@@ -4751,7 +4755,7 @@ function getAboutContent() {
                               <img src="images/GloveDemo.webp" alt="EEL students demonstrating a hand-position tracking glove during an open house" width="1600" height="1000" loading="lazy" decoding="async">
             </div>
             <h2 class="section-title">Collaboration Across Carolina</h2>
-            <p class="about-text">The EEL currently supports work involving Computer Science, Applied Mathematics, Earth, Marine and Environmental Sciences, Exercise and Sport Science, Physical Therapy, and Religious Studies.</p>
+                       <p class="about-text">The EEL currently supports work involving Computer Science, Applied Mathematics, Biomedical Engineering, Earth, Marine and Environmental Sciences, Exercise and Sport Science, Physical Therapy, and Religious Studies.</p>
             <p class="about-text">These collaborations span robotics, accessibility, human movement, rehabilitation, fluid dynamics, environmental sensing, artificial intelligence, virtual and augmented reality, and the documentation and interpretation of cultural sites. By bringing students and researchers from different fields together around a shared problem, the EEL helps create connections that might not develop within the boundaries of a single department.</p>
             <p class="about-text">The lab’s work with Religious Studies is a particularly strong example of this approach. Fieldwork in Nepal has produced detailed 3D records of Buddhist sites, while EEL students have helped develop the models, virtual environments, and redirected-walking technology needed to use that research in immersive educational settings. The collaboration brings together humanities scholarship, computer science, engineering, cultural documentation, and new approaches to teaching.</p>
             <div class="research-entry-media" style="max-width:1200px; margin:28px auto 42px;">
