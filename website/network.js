@@ -6,40 +6,49 @@ const categories = [
   "Applied Engineering",
   "Electronic Prototyping",
   "Biomedical Sensors",
-  "Robotics",
+  "Robotics & Vehicles",
   "Real-World 3D Modeling",
   "Augmented & Virtual Reality",
-  "Autonomous Vehicles",
-  "Environmental Sensing"
+  "AI & Data Systems",
+  "Environmental Research"
 ];
+
 const categoryByTitle = {
-  "Boundary-Aware Redirected Walking in Virtual Reality": 5,
+  "Finger-Position Optimization for Swimming": 0,
+  "30-Channel Wavemaker Control Interface": 0,
+  "Heatmapping Car Buffing": 0,
+
+  "Augmented Aurality": 1,
+  "Under-Display Gaze Tracking": 1,
+  "Floating Holographic Display": 1,
+
+  "Hand-Position Tracking Glove": 2,
+  "Dorsiflexion and Corticomuscular Coherence Measurement System": 2,
+  "Ocular Response Impairment Screening": 2,
+
+  "PAWS: SPOT Assistive Navigation Robot": 3,
+  "Biologically Driven Autonomous Vehicle Research": 3,
+  "Acoustic Communication for an Underwater Manta Ray Robot Swarm": 3,
+  "RAMPA: Robotic Augmented Reality for Machine Programming by Demonstration": 3,
+  "RC Vehicle Dynamics": 3,
+
   "Scalable 3D Environment Optimization": 4,
   "Interactive 3D Heritage Explorer": 4,
-  "PAWS: SPOT Assistive Navigation Robot": 3,
   "Recreating Fred Brooks’s Office in Virtual Reality": 4,
-  "Finger-Position Optimization for Swimming": 2,
-  "Hand-Position Tracking Glove": 2,
-  "Biologically Driven Autonomous Vehicle Research": 6,
-  "Acoustic Communication for an Underwater Manta Ray Robot Swarm": 3,
+
+  "Boundary-Aware Redirected Walking in Virtual Reality": 5,
   "Mixed-Reality Motorcycle Assembly Training": 5,
-  "Augmented Aurality": 1,
-  "30-Channel Wavemaker Control Interface": 0,
-  "RAMPA: Robotic Augmented Reality for Machine Programming by Demonstration": 3,
-  "Uncovering Hidden Mines in Liberia": 7,
-  "AI Research Discovery Platform": 4,
-  "Dorsiflexion and Corticomuscular Coherence Measurement System": 2,
   "Virtual Chemistry Lab": 5,
-  "Floating Holographic Display": 1,
   "Generative AI for Immersive 360° Environments": 5,
+
+  "Multi-Camera Court Line Calling System": 6,
+  "AI Research Discovery Platform": 6,
+  "Nepal Interview Transcription and Translation": 6,
+
   "Remote PIV System for Measuring Iceberg Melt": 7,
-  "Low-Cost CTD Sensors for Oceanography": 7,
-  "FloodLens": 4,
-  "RC Vehicle Dynamics": 0,
-  "Ocular Response Impairment Screening": 2,
-  "Under-Display Gaze Tracking": 1,
-  "Multi-Camera Court Line Calling System": 1,
-  "Heatmapping Car Buffing": 0
+  "Uncovering Hidden Mines in Liberia": 7,
+  "Opportunities to Combat Marine Debris Using U.S. Technology": 7,
+  "Low-Cost CTD Sensors for Oceanography": 7
 };
 const majorPalette = {
   "AS": [
