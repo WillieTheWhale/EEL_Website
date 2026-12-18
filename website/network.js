@@ -695,9 +695,9 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
        link.dataset.linkType === 'collaboration'
    );
 
-   const publications = links.filter(link =>
+      const publications = links.filter(link =>
        !labLinks.includes(link) &&
-       link.dataset.linkType === 'publication'
+       link.hostname !== 'github.com'
    );
 
    const relatedLinks = links.filter(link =>
