@@ -733,47 +733,50 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
    for(const entry of $$('.member-project-entry',clone)){const name=$('.person-bio',entry),p=projects.find(p=>norm(p.title)===norm(text(name)));if(p&&name){const link=relatedButton(p.id);link.className='person-bio eel-net-person-project';name.replaceChildren(link);}}
    cardBody.append(clone);
  }else if(id[0]==='p'){
-   const clone=cleanClone(n.source);const media=$('.research-entry-media',clone),copy=$('.research-entry-copy',clone),collab=$('.research-collaboration',clone),links=$$('.research-link',clone);
-   cardBody.append(el('h2','eel-net-project-title',n.title));if(media)cardBody.append(media);if(copy)cardBody.append(copy);
-     const labURLs = new Set([
-       'https://oceans.unc.edu',
-       'https://www.visualcomputing.ai',
-       'https://www.med.unc.edu/healthsciences/cplunc'
-   ]);
+     const clone = cleanClone(n.source);
+    const media = $('.research-entry-media', clone);
+    const copy = $('.research-entry-copy', clone);
 
-   const labLinks = links.filter(link =>
-       labURLs.has(link.href.replace(/\/$/, '')) ||
-       link.dataset.linkType === 'collaboration'
-   );
+    cardBody.append(
+        el('h2', 'eel-net-project-title', n.title)
+    );
 
-      const publications = links.filter(link =>
-       !labLinks.includes(link) &&
-       link.hostname !== 'github.com'
-   );
+    if (media) cardBody.append(media);
 
-   const relatedLinks = links.filter(link =>
-       !labLinks.includes(link) &&
-       !publications.includes(link)
-   );
+    const detailTypes = [
+        ['collaboration', 'Collaboration'],
+        ['press', 'Press Coverage'],
+        ['related', 'Related Links']
+    ];
 
-   if (collab || labLinks.length) {
-       const section = cardSection('Collaboration');
-       if (collab) {
-           for (const strong of $$('strong', collab)) strong.remove();
-           section.append(el('p', null, text(collab)));
-       }
-       for (const link of labLinks) section.append(link);
-   }
+    const details = detailTypes.map(([type, heading]) => ({
+        heading,
+        source: $(
+            `.research-detail-section[data-detail-type="${type}"]`,
+            clone
+        )
+    }));
 
-   if (publications.length) {
-       const section = cardSection('Publications');
-       for (const link of publications) section.append(link);
-   }
+    for (const {source} of details) {
+        if (source) source.remove();
+    }
 
-   if (relatedLinks.length) {
-       const section = cardSection('Related Links');
-       for (const link of relatedLinks) section.append(link);
-   }
+    if (copy) cardBody.append(copy);
+
+    for (const {heading, source} of details) {
+        if (!source) continue;
+
+        const section = cardSection(heading);
+        section.classList.add('research-detail-section');
+
+        for (const child of Array.from(source.children)) {
+            if (!child.classList.contains(
+                'research-detail-heading'
+            )) {
+                section.append(child);
+            }
+        }
+    }
      if (Object.keys(n.courses).length) {
        const section = cardSection('Curriculum Integration');
        for (const [course, semesters] of Object.entries(n.courses)) {
