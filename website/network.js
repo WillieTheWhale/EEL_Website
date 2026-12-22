@@ -635,9 +635,10 @@ function resizeGraph(){
     C.x=viewW/2;
     C.y=viewH/2;
 
-    const bounds=ringBounds();
-    const baseR=(medallion.offsetWidth||
-        Math.min(320,Math.max(180,viewW*.22)))/2;
+        const bounds=ringBounds();
+    const baseR=Math.min(
+        320,Math.max(180,window.innerWidth*.22)
+    )/2;
 
     // Reduce the logo only when vertical space requires it.
     const reserve=2*47+2*10.3+7.3+24;
@@ -646,11 +647,13 @@ function resizeGraph(){
         .1,(bounds.ry-reserve)/baseR
     ));
 
+    logoRadius=baseR*scale;
+
     medallion.style.setProperty(
-        '--eel-network-logo-scale',scale
+        '--eel-network-logo-size',`${logoRadius*2}px`
     );
 
-    logoRadius=baseR*scale;
+    window.EELAmbientHost?.configureGlow();
 
     desktopCenter.style.setProperty(
         '--eel-center-size',`${logoRadius*2}px`
@@ -782,7 +785,21 @@ function renderCard(id){const n=nodes.get(id);if(!n)return;cardBody.replaceChild
  cardBody.scrollTop=0;
 }
 function openCard(id){if(!nodes.has(id))return;if(!dialog.open){history=[id];renderCard(id);dialog.showModal();}else{history.push(id);renderCard(id);}cardClose.focus();}
-function closeNetwork(){if(!opened)return;if(dialog.open)dialog.close();root.hidden=true;opened=false;for(const item of inerted)item.inert=false;inerted=[];document.body.classList.remove('eel-network-open');if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});}
+function closeNetwork(){
+    if(!opened)return;
+    if(dialog.open)dialog.close();
+    root.hidden=true;
+    opened=false;
+    for(const item of inerted)item.inert=false;
+    inerted=[];
+    document.body.classList.remove('eel-network-open');
+
+    medallion.style.removeProperty('--eel-network-logo-size');
+    window.EELAmbientHost?.configureGlow();
+
+    if(previousFocus?.isConnected)
+        previousFocus.focus({preventScroll:true});
+}
 function openNetwork(){if(opened)return;if(!readData()){console.warn('[EEL network] Project/member pages are not yet available.');return;}previousFocus=document.activeElement;opened=true;selection='';majorFilter='';mobileBranch='';root.hidden=false;document.body.classList.add('eel-network-open');inerted=Array.from(document.body.children).filter(x=>x!==root&&!x.inert&&!['SCRIPT','STYLE','LINK'].includes(x.tagName));for(const item of inerted)item.inert=true;renderLegend();resizeGraph();renderMobile();updateCenter();applyHighlight();root.focus({preventScroll:true});}
 function mount(){if(root)return true;medallion=$('#centralMedallion');if(!medallion)return false;logoUrl=$('.eel-logo-img',medallion)?.src||new URL('EELRedraw.svg',document.baseURI).href;
  root=el('section','eel-network');root.id='eelNetwork';root.hidden=true;root.tabIndex=-1;root.setAttribute('aria-label','EEL research network');
