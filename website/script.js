@@ -3262,9 +3262,8 @@ function getProjectsContent() {
             const content = labLinks.length
                 ? labLinks.map(([url]) =>
                     `<p class="research-collaboration">
-                        ${renderLink(url,
-                            labNames[url.replace(/\/$/, '')])}
-                        ${item.collaboration
+                                               ${renderLink(url,
+                            labNames[url.replace(/\/$/, '')])}${item.collaboration
                             ? ', ' + item.collaboration
                             : ''}
                     </p>`
