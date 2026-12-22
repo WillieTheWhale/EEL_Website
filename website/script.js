@@ -3213,23 +3213,87 @@ function getProjectsContent() {
         return item.body.map(paragraph => `<p>${paragraph}</p>`).join('');
     }
 
-    function renderDetails(item) {
+       function renderDetails(item) {
         const parts = [];
 
-        if (item.collaboration) {
-            parts.push(`<p class="research-collaboration"><strong>Collaboration:</strong> ${item.collaboration}</p>`);
+        const labNames = {
+            'https://www.visualcomputing.ai': 'VCAIL',
+            'https://oceans.unc.edu': 'CDOG',
+            'https://www.med.unc.edu/healthsciences/cplunc':
+                'Cassidy Plasticity Laboratory'
+        };
+
+        const links = [
+            [item.link, item.linkText],
+            [item.secondLink, item.secondLinkText],
+            [item.thirdLink, item.thirdLinkText]
+        ].filter(([url]) => url);
+
+        const labLinks = links.filter(([url]) =>
+            labNames[url.replace(/\/$/, '')]
+        );
+
+        const pressLinks = links.filter(([url]) =>
+            !labNames[url.replace(/\/$/, '')] &&
+            new URL(url).hostname !== 'github.com'
+        );
+
+        const relatedLinks = links.filter(([url]) =>
+            new URL(url).hostname === 'github.com'
+        );
+
+        function renderLink(url, label) {
+            return `<a class="research-link"
+                href="${url}" target="_blank"
+                rel="noopener noreferrer">${label}</a>`;
         }
 
-               if (item.link) {
-            parts.push(`<a class="research-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.linkText}</a>`);
+        function renderSection(type, heading, content) {
+            return `<section class="research-detail-section"
+                data-detail-type="${type}">
+                <div class="research-detail-heading">
+                    ${heading}
+                </div>
+                ${content}
+            </section>`;
         }
 
-                if (item.secondLink) {
-            parts.push(`<br><a class="research-link" href="${item.secondLink}" target="_blank" rel="noopener noreferrer">${item.secondLinkText}</a>`);
+        if (item.collaboration || labLinks.length) {
+            const content = labLinks.length
+                ? labLinks.map(([url]) =>
+                    `<p class="research-collaboration">
+                        ${renderLink(url,
+                            labNames[url.replace(/\/$/, '')])}
+                        ${item.collaboration
+                            ? ', ' + item.collaboration
+                            : ''}
+                    </p>`
+                ).join('')
+                : `<p class="research-collaboration">
+                    ${item.collaboration}
+                   </p>`;
+
+            parts.push(renderSection(
+                'collaboration', 'Collaboration', content
+            ));
         }
 
-        if (item.thirdLink) {
-            parts.push(`<br><a class="research-link" href="${item.thirdLink}" target="_blank" rel="noopener noreferrer">${item.thirdLinkText}</a>`);
+        if (pressLinks.length) {
+            parts.push(renderSection(
+                'press', 'Press Coverage',
+                pressLinks.map(([url, label]) =>
+                    renderLink(url, label)
+                ).join('')
+            ));
+        }
+
+        if (relatedLinks.length) {
+            parts.push(renderSection(
+                'related', 'Related Links',
+                relatedLinks.map(([url, label]) =>
+                    renderLink(url, label)
+                ).join('')
+            ));
         }
 
         return parts.join('');
