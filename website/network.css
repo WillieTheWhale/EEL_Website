@@ -246,7 +246,11 @@ body[data-theme="dark"] #eelNetwork {
     );
 }
 /* Responsive network medallion scaling */
+/* Responsive network medallion sizing */
 body.eel-network-open #centralMedallion {
-    transform: translate(-50%, -50%)
-        scale(var(--eel-network-logo-scale, 1));
+    width: var(--eel-network-logo-size,
+        clamp(180px, 22vw, 320px));
+    height: var(--eel-network-logo-size,
+        clamp(180px, 22vw, 320px));
+    transform: translate(-50%, -50%);
 }
