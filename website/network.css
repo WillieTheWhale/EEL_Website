@@ -254,3 +254,9 @@ body.eel-network-open #centralMedallion {
         clamp(180px, 22vw, 320px));
     transform: translate(-50%, -50%);
 }
+
+/* Prevent 3D compositing of the network medallion */
+body.eel-network-open #cyberspace {
+    perspective: none;
+    transform-style: flat;
+}
