@@ -669,7 +669,26 @@ function resizeGraph(){
     draw();
 }
 function activeIds(){if(!selection&&!majorFilter)return null;const ids=new Set(['logo']);let p=[],s=[];
- if(majorFilter){s=students.filter(x=>x.majors.includes(majorFilter));p=projects.filter(x=>s.some(y=>y.projects.includes(x.id)));}
+    if (majorFilter === 'CURRICULUM') {
+        p = projects.filter(
+            x => Object.keys(x.courses).length
+        );
+
+        s = students.filter(
+            x => x.projects.some(
+                id => p.some(project => project.id === id)
+            )
+        );
+    }
+    else if (majorFilter) {
+        s = students.filter(
+            x => x.majors.includes(majorFilter)
+        );
+
+        p = projects.filter(
+            x => s.some(y => y.projects.includes(x.id))
+        );
+    }
  else if(selection[0]==='c'){p=pIn(+selection.slice(1));s=students.filter(x=>x.projects.some(id=>p.some(y=>y.id===id)));ids.add(selection);}
  else if(selection[0]==='p'){p=[nodes.get(selection)];s=team(selection);}
  else{s=[nodes.get(selection)];p=projects.filter(x=>s[0].projects.includes(x.id));}
@@ -681,10 +700,26 @@ function reset(){selection='';majorFilter='';mobileBranch='';updateCenter();appl
 function renderLegend(){
     legend.replaceChildren();
 
-    if (projects.some(p => Object.keys(p.courses).length)) {
-        const key = el('span', 'eel-net-filter',
-            'Curriculum-integrated project');
-        key.style.pointerEvents = 'none';
+      if (projects.some(p => Object.keys(p.courses).length)) {
+        const key = button(
+            'Curriculum-integrated project',
+            () => {
+                if (majorFilter === 'CURRICULUM') {
+                    reset();
+                } else {
+                    majorFilter = 'CURRICULUM';
+                    selection = '';
+                    mobileBranch = '';
+                    updateCenter();
+                    applyHighlight();
+                    renderMobile();
+                }
+            },
+            'eel-net-filter'
+        );
+
+        key.dataset.major = 'CURRICULUM';
+        key.setAttribute('aria-pressed', 'false');
 
         const swatch = el('span', 'eel-net-swatch');
         swatch.style.backgroundColor = courseColor;
